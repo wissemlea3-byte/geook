@@ -1,0 +1,4188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>أطلس أوقيانوسيا الثلاثي الأبعاد | كتاب الهولوغرام التفاعلي</title>
+    <meta name="description" content="كتاب جغرافي ثلاثي الأبعاد تفاعلي عن الخصائص الطبيعية لقارة أوقيانوسيا مع صور واقعية بتقنية الهولوغرام واختبار معرفي." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --font-sans: 'Cairo', system-ui, -apple-system, sans-serif;
+        --font-serif: 'Amiri', Georgia, serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        background-color: #08101c;
+        color: #f1f5f9;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      svg {
+        width: 1em;
+        height: 1em;
+        display: inline-block;
+        flex-shrink: 0;
+        vertical-align: middle;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .app-root {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #08101c;
+      }
+
+      #canvas-mount {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      /* WebGL Error Fallback */
+      #webgl-error {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background-color: #08101c;
+      }
+      #webgl-error.is-visible {
+        display: flex;
+      }
+      .error-card {
+        max-width: 28rem;
+        width: 100%;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: #0e1a2e;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        text-align: center;
+      }
+      .error-card h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.125rem;
+        color: #ffffff;
+      }
+      .error-card p {
+        margin: 0 0 1rem;
+        font-size: 0.875rem;
+        color: #cbd5e1;
+      }
+      .error-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+      .error-grid img {
+        width: 100%;
+        height: 7rem;
+        object-fit: cover;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Top Header Bar */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        background: rgba(8, 16, 28, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+      }
+      .top-brand .brand-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: #22d3ee;
+      }
+      .top-brand h1 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .chapter-badge {
+        display: none;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        white-space: nowrap;
+      }
+      @media (min-width: 768px) {
+        .top-brand h1 { font-size: 1rem; }
+        .chapter-badge { display: inline; }
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+      .icon-btn {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0f1a2e;
+        color: #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+      }
+      .icon-btn:hover { background: #162540; }
+      .icon-btn svg { width: 1rem; height: 1rem; }
+
+      .quiz-cta-btn {
+        padding: 0.5rem 0.9rem;
+        border-radius: 0.5rem;
+        background: #06b6d4;
+        color: #020617;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        white-space: nowrap;
+        transition: background-color 0.2s;
+      }
+      .quiz-cta-btn:hover { background: #22d3ee; }
+      .quiz-cta-btn svg { width: 1rem; height: 1rem; }
+      @media (min-width: 640px) {
+        .quiz-cta-btn { font-size: 0.875rem; padding: 0.5rem 1rem; }
+      }
+
+      /* Hint Pill */
+      .hint-banner {
+        position: fixed;
+        top: 4.1rem;
+        right: 1.25rem;
+        z-index: 10;
+        pointer-events: none;
+        display: none;
+      }
+      @media (min-width: 640px) {
+        .hint-banner { display: block; }
+      }
+      .hint-banner p {
+        margin: 0;
+        padding: 0.4rem 0.75rem;
+        border-radius: 0.5rem;
+        background: rgba(8, 16, 28, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.75rem;
+        color: #cbd5e1;
+      }
+
+      /* Collapsible Bottom Dock */
+      .dock-wrap {
+        position: fixed;
+        bottom: 0.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: min(960px, 95vw);
+        pointer-events: none;
+        transition: transform 0.3s ease;
+      }
+      .dock-wrap.is-collapsed {
+        transform: translate(-50%, calc(100% - 2.15rem));
+      }
+      .dock-toggle-row {
+        display: flex;
+        justify-content: center;
+      }
+      .dock-toggle-btn {
+        pointer-events: auto;
+        padding: 0.28rem 1rem;
+        border-radius: 0.5rem 0.5rem 0 0;
+        background: rgba(11, 21, 38, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: none;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #cbd5e1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .dock-toggle-btn:hover { color: #ffffff; }
+      .dock-toggle-btn svg { width: 0.9rem; height: 0.9rem; color: #22d3ee; }
+
+      .dock-panel {
+        pointer-events: auto;
+        background: rgba(10, 19, 34, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        padding: 0.7rem 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .dock-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+      }
+      .dock-group {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .dock-tabs {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      .dock-btn {
+        padding: 0.38rem 0.65rem;
+        border-radius: 0.5rem;
+        background: #111e34;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .dock-btn:hover:not(:disabled) {
+        background: #1a2c4b;
+        color: #ffffff;
+      }
+      .dock-btn svg { width: 0.9rem; height: 0.9rem; }
+      .dock-btn.is-active {
+        background: #06b6d4;
+        border-color: #06b6d4;
+        color: #020617;
+      }
+      .dock-btn.is-zoom-active {
+        background: rgba(6, 182, 212, 0.2);
+        border-color: #22d3ee;
+        color: #a5f3fc;
+      }
+      .hotspot-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .hotspot-row-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+      .hotspot-row-label svg { width: 0.85rem; height: 0.85rem; color: #22d3ee; }
+      .hotspot-chip {
+        padding: 0.3rem 0.65rem;
+        border-radius: 0.5rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        background: #101c31;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #e2e8f0;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .hotspot-chip.is-compact {
+        padding: 0.25rem 0.55rem;
+        font-size: 0.68rem;
+      }
+      .hotspot-chip:hover { border-color: rgba(34, 211, 238, 0.55); }
+      .hotspot-chip.is-active {
+        background: rgba(6, 182, 212, 0.22);
+        border-color: #22d3ee;
+        color: #a5f3fc;
+      }
+
+      /* Hologram Side Info Panel */
+      .holo-panel {
+        position: fixed;
+        z-index: 25;
+        top: 4.5rem;
+        left: 1rem;
+        width: min(350px, calc(100vw - 2rem));
+        max-height: calc(100vh - 11rem);
+        max-height: calc(100dvh - 11rem);
+        display: flex;
+        flex-direction: column;
+        background: rgba(10, 19, 34, 0.96);
+        border: 1px solid rgba(34, 211, 238, 0.4);
+        border-radius: 0.85rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+        overflow: hidden;
+      }
+      .holo-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0d192d;
+        flex-shrink: 0;
+      }
+      .holo-panel-cat {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #67e8f9;
+      }
+      .holo-panel-cat span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .holo-panel-cat svg { width: 1rem; height: 1rem; color: #22d3ee; }
+      .close-icon-btn {
+        padding: 0.35rem;
+        border-radius: 0.45rem;
+        color: #cbd5e1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .close-icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+      .close-icon-btn svg { width: 1.05rem; height: 1.05rem; }
+
+      .holo-panel-body {
+        padding: 0.9rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .holo-img-box {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        border-radius: 0.55rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0f172a;
+        flex-shrink: 0;
+      }
+      .holo-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .holo-img-coords {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0.5rem 0.75rem;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.4), transparent);
+      }
+      .holo-img-coords p {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: #67e8f9;
+        letter-spacing: 0.04em;
+      }
+      .holo-title {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.35;
+      }
+      .holo-caption {
+        margin: 0.25rem 0 0;
+        font-size: 0.76rem;
+        color: #cbd5e1;
+        line-height: 1.55;
+      }
+      .holo-facts {
+        margin: 0;
+        padding: 0.55rem 0 0;
+        list-style: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .holo-facts li {
+        font-size: 0.75rem;
+        color: #e2e8f0;
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+      .holo-facts li .dot {
+        color: #22d3ee;
+        font-weight: 700;
+      }
+
+      /* Modals (Lesson Guide + Quiz) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.76);
+      }
+      .modal-card {
+        width: 100%;
+        max-width: 48rem;
+        max-height: 91vh;
+        max-height: 91dvh;
+        display: flex;
+        flex-direction: column;
+        background: #0b1424;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.4rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0f1b30;
+        flex-shrink: 0;
+      }
+      .modal-header h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .modal-header p {
+        margin: 0.2rem 0 0;
+        font-size: 0.75rem;
+        color: #94a3b8;
+      }
+      .modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.25rem 1.4rem;
+      }
+      .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 1.4rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0f1b30;
+        flex-shrink: 0;
+      }
+
+      /* Custom Scrollbar */
+      .custom-scroll::-webkit-scrollbar { width: 6px; }
+      .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+      .custom-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 9999px; }
+      .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.6); }
+
+      /* Guide & Quiz Specific Cards */
+      .stack-md { display: flex; flex-direction: column; gap: 1rem; }
+      .stack-sm { display: flex; flex-direction: column; gap: 0.6rem; }
+      .guide-card {
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: #111e34;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .guide-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .guide-card h3 {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #67e8f9;
+      }
+      .jump-btn {
+        padding: 0.32rem 0.7rem;
+        border-radius: 0.5rem;
+        background: #0b1526;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .jump-btn:hover { border-color: rgba(34, 211, 238, 0.55); }
+      .jump-btn svg { width: 0.88rem; height: 0.88rem; color: #22d3ee; }
+
+      .bullet-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .bullet-list li {
+        font-size: 0.82rem;
+        color: #e2e8f0;
+        line-height: 1.6;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      .quiz-hero {
+        padding: 1.15rem;
+        border-radius: 0.8rem;
+        background: #111e34;
+        border: 1px solid rgba(34, 211, 238, 0.32);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .quiz-hero h3 {
+        margin: 0;
+        font-size: 1rem;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .quiz-hero h3 svg { width: 1.2rem; height: 1.2rem; color: #22d3ee; }
+      .quiz-hero p {
+        margin: 0.35rem 0 0;
+        font-size: 0.76rem;
+        color: #cbd5e1;
+        line-height: 1.55;
+      }
+      .btn-primary {
+        padding: 0.62rem 1.15rem;
+        border-radius: 0.55rem;
+        background: #06b6d4;
+        color: #020617;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        white-space: nowrap;
+      }
+      .btn-primary:hover:not(:disabled) { background: #22d3ee; }
+      .btn-secondary {
+        padding: 0.5rem 0.9rem;
+        border-radius: 0.55rem;
+        background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
+      .topic-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      @media (min-width: 640px) {
+        .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      .topic-card {
+        text-align: right;
+        padding: 0.95rem;
+        border-radius: 0.75rem;
+        background: #101c31;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: all 0.15s;
+      }
+      .topic-card:hover { border-color: rgba(34, 211, 238, 0.5); background: #152541; }
+      .topic-card .kicker { margin: 0; font-size: 0.72rem; color: #22d3ee; font-weight: 600; }
+      .topic-card .name { margin: 0.2rem 0 0; font-size: 0.88rem; color: #ffffff; font-weight: 700; }
+
+      .progress-track {
+        width: 100%;
+        height: 0.45rem;
+        border-radius: 9999px;
+        background: #1e293b;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: #22d3ee;
+        transition: width 0.3s ease;
+      }
+
+      .question-text {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.65;
+      }
+      .option-btn {
+        width: 100%;
+        text-align: right;
+        padding: 0.85rem 1rem;
+        border-radius: 0.75rem;
+        background: #111e34;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f1f5f9;
+        font-size: 0.86rem;
+        font-weight: 500;
+        line-height: 1.55;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: all 0.15s;
+      }
+      .option-btn:hover:not(:disabled) {
+        border-color: rgba(34, 211, 238, 0.5);
+        background: #162744;
+      }
+      .option-btn.is-correct {
+        background: rgba(6, 78, 59, 0.8);
+        border-color: #34d399;
+        color: #d1fae5;
+      }
+      .option-btn.is-wrong {
+        background: rgba(136, 19, 55, 0.8);
+        border-color: #fb7185;
+        color: #ffe4e6;
+      }
+      .option-btn.is-muted {
+        background: #0e182a;
+        border-color: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+        opacity: 0.7;
+      }
+      .explain-box {
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(245, 158, 11, 0.38);
+        background: rgba(120, 53, 15, 0.32);
+      }
+      .explain-box.is-correct {
+        border-color: rgba(16, 185, 129, 0.38);
+        background: rgba(6, 78, 59, 0.35);
+      }
+      .explain-box p { margin: 0; }
+
+      .score-banner {
+        padding: 1.15rem;
+        border-radius: 0.85rem;
+        background: #111e34;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .award-badge {
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: 0.9rem;
+        background: rgba(6, 182, 212, 0.15);
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        color: #67e8f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .award-badge svg { width: 1.75rem; height: 1.75rem; }
+      .review-card {
+        padding: 0.95rem;
+        border-radius: 0.75rem;
+        background: #131f36;
+        border: 1px solid rgba(251, 191, 36, 0.32);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    </style>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-root">
+      <div id="canvas-mount" aria-label="منصة العرض ثلاثية الأبعاد لكتاب قارة أوقيانوسيا"></div>
+
+      <!-- Graceful WebGL fallback -->
+      <div id="webgl-error">
+        <div class="error-card">
+          <h2>تعذر تشغيل العرض ثلاثي الأبعاد</h2>
+          <p id="webgl-error-msg"></p>
+          <div class="error-grid" id="webgl-fallback-grid"></div>
+        </div>
+      </div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 7v14" />
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+          </svg>
+          <h1>أطلس أوقيانوسيا الثلاثي الأبعاد</h1>
+          <span id="chapter-label" class="chapter-badge">· الكتاب المغلق</span>
+        </div>
+
+        <div class="top-actions">
+          <button id="mute-btn" type="button" class="icon-btn" aria-label="كتم الصوت" title="الصوت">
+            <svg id="mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="mute-icon-off" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" x2="16" y1="9" y2="15" />
+              <line x1="16" x2="22" y1="9" y2="15" />
+            </svg>
+          </button>
+
+          <button id="open-quiz-btn" type="button" class="quiz-cta-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+            <span>الاختبار المعرفي (20)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hint Pill -->
+      <div id="hint-banner" class="hint-banner">
+        <p id="hint-text">المس غلاف الكتاب لفتحه · اسحب للتدوير</p>
+      </div>
+
+      <!-- Bottom Dock -->
+      <div id="bottom-dock" class="dock-wrap">
+        <div class="dock-toggle-row">
+          <button id="toggle-dock-btn" type="button" class="dock-toggle-btn">
+            <svg id="dock-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            <svg id="dock-chevron-up" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg>
+            <span id="dock-toggle-label">إخفاء الشريط</span>
+          </button>
+        </div>
+
+        <div class="dock-panel">
+          <div class="dock-row">
+            <div class="dock-group">
+              <button id="prev-btn" type="button" class="dock-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                <span>السابق</span>
+              </button>
+              <button id="next-btn" type="button" class="dock-btn">
+                <span>التالي</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+            </div>
+
+            <nav id="chapter-tabs" class="dock-tabs" aria-label="فصول الكتاب"></nav>
+
+            <div class="dock-group">
+              <button id="zoom-btn" type="button" class="dock-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" /></svg>
+                <span id="zoom-btn-label">قراءة مقربة</span>
+              </button>
+
+              <button id="open-guide-btn" type="button" class="dock-btn">
+                <svg style="color:#fbbf24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+                <span>ملخص الدرس</span>
+              </button>
+
+              <button id="reset-cam-btn" type="button" class="dock-btn" title="إعادة ضبط زاوية الكاميرا" aria-label="ضبط الكاميرا">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="hotspot-row" class="hotspot-row" hidden></div>
+        </div>
+      </div>
+
+      <!-- Hologram Info Panel -->
+      <aside id="holo-panel" class="holo-panel" hidden aria-label="تفاصيل الهولوغرام الجغرافي">
+        <div class="holo-panel-header">
+          <div class="holo-panel-cat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>
+            <span id="holo-category"></span>
+          </div>
+          <button id="holo-close-btn" type="button" class="close-icon-btn" aria-label="إغلاق الهولوغرام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+        </div>
+
+        <div class="holo-panel-body custom-scroll">
+          <div class="holo-img-box">
+            <img id="holo-img" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <div class="holo-img-coords">
+              <p id="holo-coords" dir="ltr"></p>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="holo-title" class="holo-title"></h2>
+            <p id="holo-caption" class="holo-caption"></p>
+          </div>
+
+          <ul id="holo-facts" class="holo-facts"></ul>
+        </div>
+      </aside>
+
+      <!-- Lesson Guide Modal -->
+      <div id="guide-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="ملخص الدرس للمراجعة السريعة">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <h2>ملخص الدرس الشامل للمراجعة السريعة</h2>
+              <p>جميع خطوط الطول والعرض، التضاريس، المناخات، والمصطلحات</p>
+            </div>
+            <button id="guide-close-btn" type="button" class="close-icon-btn" aria-label="إغلاق الملخص">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            </button>
+          </div>
+          <div id="guide-body" class="modal-body custom-scroll stack-md"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Modal -->
+      <div id="quiz-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="الاختبار المعرفي لدرس قارة أوقيانوسيا">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <h2>مركز التقييم والمراجعة · قارة أوقيانوسيا</h2>
+              <p id="quiz-subtitle">اختر اختباراً شاملاً (20 سؤالاً) أو ركّز على عنوان محدد</p>
+            </div>
+            <button id="quiz-close-btn" type="button" class="close-icon-btn" aria-label="إغلاق الاختبار">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            </button>
+          </div>
+          <div id="quiz-body" class="modal-body custom-scroll"></div>
+          <div id="quiz-footer" class="modal-footer"></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const rad = typeof r === 'number' ? Math.min(r, w / 2, h / 2) : 0;
+          this.beginPath();
+          this.moveTo(x + rad, y);
+          this.lineTo(x + w - rad, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + rad);
+          this.lineTo(x + w, y + h - rad);
+          this.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+          this.lineTo(x + rad, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - rad);
+          this.lineTo(x, y + rad);
+          this.quadraticCurveTo(x, y, x + rad, y);
+          this.closePath();
+          return this;
+        };
+      }
+
+      const IMAGES = {
+        volcanicIsland: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Fiji%2C_Yasawa_Islands.jpg/960px-Fiji%2C_Yasawa_Islands.jpg',
+        coralAtoll: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Kwajalein_Atoll%2C_Marshall_Islands.jpg/960px-Kwajalein_Atoll%2C_Marshall_Islands.jpg',
+        uluruDesert: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Uluru_sunset.jpg/960px-Uluru_sunset.jpg',
+        australianAlps: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Charlotte_Pass_Village_in_August.jpg/960px-Charlotte_Pass_Village_in_August.jpg',
+        newZealandFjords: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_(New_Zealand).JPG/960px-Milford_Sound_(New_Zealand).JPG',
+        jamesCookShip: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/HMS_Bark_Endeavour_-_Replica01.jpg/960px-HMS_Bark_Endeavour_-_Replica01.jpg',
+        westernPlateau: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Karijini_NP_-_Fern_Pool.JPG/960px-Karijini_NP_-_Fern_Pool.JPG',
+        centralPlains: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Liverpool_Plains%2C_New_South_Wales%2C_Australia.jpg/960px-Liverpool_Plains%2C_New_South_Wales%2C_Australia.jpg',
+        murrayDarling: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Murray_River_Echuca_Wharf.jpg/960px-Murray_River_Echuca_Wharf.jpg',
+        greatDividingPeaks: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Blue_Mountains_and_the_3_Sisters.jpg/960px-Blue_Mountains_and_the_3_Sisters.jpg',
+        equatorialRainforest: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Daintree_Rainforest_2.jpg/960px-Daintree_Rainforest_2.jpg',
+        tropicalSavanna: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Yellow_Water_Kakadu_NT.jpg/960px-Yellow_Water_Kakadu_NT.jpg',
+        nzCanterburyPlains: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Canterbury_Plains_from_Mt_Hutt.JPG/960px-Canterbury_Plains_from_Mt_Hutt.JPG',
+        oceanicSeAustralia: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Temperate_rainforest_in_Great_Otway_National_Park%2C_Victoria.JPG/960px-Temperate_rainforest_in_Great_Otway_National_Park%2C_Victoria.JPG',
+        victoriaDesertDunes: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Red_dune_in_Simpson_Desert_Regional_Reserve%2C_Australia.jpg/960px-Red_dune_in_Simpson_Desert_Regional_Reserve%2C_Australia.jpg',
+        pacificTradeWinds: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Beach_in_Fiji.JPG/960px-Beach_in_Fiji.JPG',
+        solomonArchipelago: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Marovo_Lagoon_(16_August_2008).jpg/960px-Marovo_Lagoon_(16_August_2008).jpg',
+      };
+
+      const QUIZ_TOPICS = [
+        {
+          id: 'location',
+          title: 'الموقع الفلكي والجغرافي والمساحة',
+          spreadIndex: 1,
+          reviewPoints: [
+            'الموقع الفلكي: بين دائرتي عرض 28° شمالاً و 54° جنوباً، وبين خطي طول 113° و 179° شرقاً.',
+            'الموقع الجغرافي: جنوب شرق العالم في المحيط الهادي (أرخبيل من آلاف الجزر).',
+            'المساحة: 8.5 مليون كم² (أستراليا 7.7 م كم²، بابوا غينيا الجديدة 462 ألف كم²، نيوزيلندا 268 ألف كم²).',
+            'المجموعات الثلاث: ميلانيزيا، ميكرونيزيا، بولينيزيا.',
+          ],
+        },
+        {
+          id: 'islands',
+          title: 'طبيعة الجزر',
+          spreadIndex: 2,
+          reviewPoints: [
+            'الجزر البركانية: تكوّنت بفعل النشاط البركاني مثل جزر فيجي وجزر هاواي.',
+            'الجزر المرجانية: تشكّلت بفعل الشُّعَب المرجانية وبقايا الكائنات الحية مثل جزر المارشال وماريانا.',
+            'الجزر القارية: تشمل غالبية مساحة القارة مثل أستراليا ونيوزيلندا وكالدونيا الجديدة.',
+          ],
+        },
+        {
+          id: 'landforms',
+          title: 'التضاريس والشبكة الهيدروغرافية',
+          spreadIndex: 2,
+          reviewPoints: [
+            'الجبال: أشهرها جبال الألب الأسترالية الممتدة في الشمال الشرقي والجنوب (سلسلة الحاجز الكبير).',
+            'الهضاب: أهمها الهضاب الغربية بأستراليا.',
+            'السهول: السهول الوسطى بأستراليا والسهول الجنوبية الشرقية بنيوزيلندا.',
+            'الأنهار (الشبكة الهيدروغرافية): نهرا دارلينج وموراي بأستراليا.',
+            'الصحاري: صحراء فكتوريا بأستراليا.',
+          ],
+        },
+        {
+          id: 'climate',
+          title: 'المناخ والأقاليم المناخية',
+          spreadIndex: 3,
+          reviewPoints: [
+            'المناخ الاستوائي: حار ورطب وغزير الأمطار، يسود الجزر التي يمر بها خط الاستواء.',
+            'المناخ الصحراوي: حار وجاف، يسود وسط وغرب أستراليا.',
+            'المناخ المداري: ارتفاع الحرارة وفصل ممطر وآخر جاف في أجزاء واسعة من الجزر وشمال أستراليا.',
+            'المناخ المحيطي المعتدل: معتدل وممطر، يسود جنوب شرق أستراليا ونيوزيلندا.',
+          ],
+        },
+        {
+          id: 'terms',
+          title: 'المصطلحات والاستكشاف',
+          spreadIndex: 4,
+          reviewPoints: [
+            'جيمس كوك: بحّار بريطاني ومكتشف قارة أوقيانوسيا.',
+            'أوقيانوسيا: تعني البحر الذي يحيط بالأرض · أرخبيل: مجموعة الجزر.',
+            'ميلانيزيا: أرض الجزر السوداء (غينيا الجديدة وكالدونيا الجديدة).',
+            'ميكرونيزيا: أرض الجزر الصغيرة (المارشال وماريانا) · بولينيزيا: أرض الجزر الكثيرة (تاهيتي، هاواي، نيوزيلندا).',
+          ],
+        },
+      ];
+
+      const BOOK_SPREADS = [
+        {
+          id: 0,
+          shortTitle: 'الغلاف',
+          chapterLabel: 'الكتاب المغلق',
+          rightTitle: 'الجغرافيا — قارة أوقيانوسيا',
+          rightSubtitle: 'الوضعية التعليمية الأولى: الخصائص الطبيعية لقارة أوقيانوسيا',
+          rightSections: [],
+          leftTitle: '',
+          leftSubtitle: '',
+          leftSections: [],
+          mapType: 'oceania_overview',
+          hotspots: [],
+        },
+        {
+          id: 1,
+          shortTitle: 'الموقع والمساحة',
+          chapterLabel: 'الفصل الأول · الموقع الفلكي والجغرافي',
+          rightTitle: 'الموقع الفلكي والجغرافي والمساحة',
+          rightSubtitle: 'الإحداثيات الفلكية وحدود القارة في المحيط الهادي',
+          rightSections: [
+            {
+              heading: 'أولاً: الموقع الفلكي (دوائر العرض وخطوط الطول)',
+              items: [
+                'تنحصر قارة أوقيانوسيا بين دائرتي عرض 28° شمالاً و 54° جنوباً، وبين خطي طول 113° و 179° شرقاً.',
+              ],
+            },
+            {
+              heading: 'ثانياً: الموقع الجغرافي والمساحة',
+              items: [
+                'تقع القارة في جنوب شرق العالم (أرخبيل بالمحيط الهادي) بمساحة 8.5 مليون كم²:',
+                '• أستراليا: 7.7 م كم² · بابوا غينيا الجديدة: 462 ألف كم² · نيوزيلندا: 268 ألف كم².',
+                'تضم ثلاث مجموعات: ميلانيزيا — ميكرونيزيا — بولينيزيا.',
+              ],
+            },
+          ],
+          leftTitle: 'خريطة القارة وخطوط الطول والعرض',
+          leftSubtitle: 'المس أي صورة على الصفحتين لإسقاطها بتقنية الهولوغرام',
+          leftSections: [],
+          mapType: 'oceania_overview',
+          hotspots: [
+            {
+              id: 'continental-australia',
+              pageSide: 'right',
+              rect: { x: 0.08, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.australianAlps,
+              title: 'الكتلة القارية: أستراليا (7.7 م كم²)',
+              category: 'جزر قارية · غرب أوقيانوسيا',
+              coordinates: '25.27° S · 133.77° E',
+              caption: 'تشكل أستراليا أكبر كتلة قارية في أوقيانوسيا ضمن خطوط الطول 113°–154° شرقاً.',
+              facts: [
+                'تمثل أستراليا نحو 90% من مساحة قارة أوقيانوسيا (7.7 مليون كم² من أصل 8.5 مليون كم²).',
+                'تعد إلى جانب نيوزيلندا وكالدونيا الجديدة من أبرز الجزر القارية.',
+              ],
+              accentHex: '#34d399',
+            },
+            {
+              id: 'continental-nz',
+              pageSide: 'right',
+              rect: { x: 0.52, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.newZealandFjords,
+              title: 'نيوزيلندا (268 ألف كم²)',
+              category: 'جزر قارية · جنوب شرق أوقيانوسيا',
+              coordinates: '41.28° S · 174.77° E',
+              caption: 'تقع شرق أستراليا قرب خط طول 175° شرقاً وتتميز بمضائقها وسهولها الخصبة.',
+              facts: [
+                'تتألف نيوزيلندا من جزيرتين رئيستين في جنوب المحيط الهادي.',
+                'تبلغ مساحتها حوالي 268 ألف كم² وتنتمي إلى بولينيزيا.',
+              ],
+              accentHex: '#38bdf8',
+            },
+            {
+              id: 'fiji-volcanic',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.56, w: 0.40, h: 0.28 },
+              imageUrl: IMAGES.volcanicIsland,
+              title: 'جزر فيجي البركانية',
+              category: 'جزر بركانية · ميلانيزيا',
+              coordinates: '17.71° S · 178.06° E',
+              caption: 'قمم جبلية خضراء تشكّلت بفعل النشاط البركاني وسط المحيط الهادي.',
+              facts: [
+                'تكونت جزر فيجي وهاواي نتيجة ثورانات بركانية بحرية متعاقبة.',
+                'تقع قرب خط طول 178° شرقاً ضمن قوس جزر ميلانيزيا.',
+              ],
+              accentHex: '#22d3ee',
+            },
+            {
+              id: 'marshall-coral',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.56, w: 0.40, h: 0.28 },
+              imageUrl: IMAGES.coralAtoll,
+              title: 'جزر المارشال المرجانية',
+              category: 'جزر مرجانية · ميكرونيزيا',
+              coordinates: '7.13° N · 171.18° E',
+              caption: 'جزر حلقية (أتول) تحيط ببحيرات فيروزية تشكلت من الشعاب المرجانية.',
+              facts: [
+                'تشكّلت بفعل الشُّعَب المرجانية وبقايا الكائنات البحرية الحية.',
+                'من أبرز أمثلتها جزر المارشال وماريانا في ميكرونيزيا.',
+              ],
+              accentHex: '#38bdf8',
+            },
+          ],
+        },
+        {
+          id: 2,
+          shortTitle: 'الجزر والتضاريس',
+          chapterLabel: 'الفصل الثاني · طبيعة الجزر والتضاريس',
+          rightTitle: 'طبيعة الجزر والتضاريس الكبرى',
+          rightSubtitle: 'الجبال والهضاب والسهول والأنهار والصحاري بالصور المجسمة',
+          rightSections: [
+            {
+              heading: 'أ- طبيعة الجزر',
+              items: [
+                'بركانية (فيجي وهاواي) · مرجانية (المارشال وماريانا) · قارية (أستراليا ونيوزيلندا وكالدونيا الجديدة).',
+              ],
+            },
+            {
+              heading: 'ب- التضاريس والشبكة الهيدروغرافية',
+              items: [
+                '• الجبال: جبال الألب الأسترالية (الحاجز الكبير) في الشمال الشرقي والجنوب.',
+                '• الهضاب: الهضاب الغربية بأستراليا · الصحاري: صحراء فكتوريا بأستراليا.',
+                '• السهول: السهول الوسطى بأستراليا والسهول الجنوبية الشرقية بنيوزيلندا.',
+                '• الأنهار: نهرا دارلينج وموراي بأستراليا.',
+              ],
+            },
+          ],
+          leftTitle: 'خريطة وصور جميع تضاريس أوقيانوسيا',
+          leftSubtitle: '6 صور واقعية للجبال والهضاب والسهول والأنهار والصحاري — المس أي صورة',
+          leftSections: [],
+          mapType: 'landforms',
+          hotspots: [
+            {
+              id: 'landform-alps',
+              pageSide: 'right',
+              rect: { x: 0.08, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.greatDividingPeaks,
+              title: 'جبال الألب الأسترالية (الحاجز الكبير)',
+              category: 'الجبال · الشمال الشرقي والجنوب',
+              coordinates: '36.45° S · 148.26° E',
+              caption: 'أشهر سلسلة جبلية في أستراليا تمتد بمحاذاة الساحل الشرقي من الشمال الشرقي إلى الجنوب.',
+              facts: [
+                'تُعرف بسلسلة الحاجز الكبير وتمثل العمود الفقري للجبال في أستراليا.',
+                'تحتجز الرياح المحيطية الرطبة فتغزر الأمطار شرقها وتنبع منها الأنهار الكبرى.',
+              ],
+              accentHex: '#34d399',
+            },
+            {
+              id: 'landform-plateau',
+              pageSide: 'right',
+              rect: { x: 0.52, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.westernPlateau,
+              title: 'الهضاب الغربية بأستراليا',
+              category: 'الهضاب · غرب أستراليا',
+              coordinates: '22.80° S · 118.40° E',
+              caption: 'أهم الهضاب في القارة وتتميز بسطحها المستوي وحافاتها الصخرية الحمراء القديمة.',
+              facts: [
+                'تغطي الهضاب الغربية الجزء الغربي الواسع من أستراليا.',
+                'تتخللها تكوينات صخرية قديمة ومجاري أودية جافة.',
+              ],
+              accentHex: '#f59e0b',
+            },
+            {
+              id: 'landform-central-plains',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.43, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.centralPlains,
+              title: 'السهول الوسطى بأستراليا',
+              category: 'السهول · وسط أستراليا',
+              coordinates: '31.50° S · 144.20° E',
+              caption: 'سهول منبسطة شاسعة تمتد بين الهضاب الغربية وجبال الحاجز الكبير.',
+              facts: [
+                'تُعد السهول الوسطى بأستراليا من أهم مناطق الزراعة والرعي في القارة.',
+                'تمتد بمحاذاة الأحواض الرسوبية الداخلية.',
+              ],
+              accentHex: '#a3e635',
+            },
+            {
+              id: 'landform-murray-darling',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.43, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.murrayDarling,
+              title: 'نهرا دارلينج وموراي',
+              category: 'الشبكة الهيدروغرافية · أستراليا',
+              coordinates: '34.18° S · 142.16° E',
+              caption: 'أبرز الأنهار في قارة أوقيانوسيا، تنبع من جبال الألب الأسترالية وتروي السهول الوسطى.',
+              facts: [
+                'يمثل نهرا دارلينج وموراي أهم شبكة هيدروغرافية دائمة الجريان في أستراليا.',
+                'يلتقي النهران قبل أن يصبا في المحيط الهندي جنوباً.',
+              ],
+              accentHex: '#38bdf8',
+            },
+            {
+              id: 'landform-victoria-desert',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.68, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.victoriaDesertDunes,
+              title: 'صحراء فكتوريا بأستراليا',
+              category: 'الصحاري · وسط وغرب أستراليا',
+              coordinates: '28.50° S · 127.00° E',
+              caption: 'صحراء فكتوريا الكبرى ذات الرمال الحمراء والكثبان الصحراوية الشاسعة.',
+              facts: [
+                'تُعد صحراء فكتوريا أشهر صحاري أستراليا وأوسعها امتداداً.',
+                'يسودها الجفاف وارتفاع درجات الحرارة صيفاً.',
+              ],
+              accentHex: '#fb923c',
+            },
+            {
+              id: 'landform-nz-plains',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.68, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.nzCanterburyPlains,
+              title: 'السهول الجنوبية الشرقية بنيوزيلندا',
+              category: 'السهول · نيوزيلندا',
+              coordinates: '43.60° S · 171.80° E',
+              caption: 'السهول الساحلية الخضراء في جنوب شرق نيوزيلندا المحاذية لجبال الألب الجنوبية.',
+              facts: [
+                'تتمتع السهول الجنوبية الشرقية بنيوزيلندا بتربة خصبة وأمطار محيطية منتظمة.',
+                'تجاورها قمم جبلية شاهقة وسواحل بحرية غنية.',
+              ],
+              accentHex: '#22d3ee',
+            },
+          ],
+        },
+        {
+          id: 3,
+          shortTitle: 'المناخ',
+          chapterLabel: 'الفصل الثالث · الأقاليم المناخية',
+          rightTitle: 'ج- المناخ في قارة أوقيانوسيا',
+          rightSubtitle: 'جميع الأقاليم المناخية الأربعة موثقة بالصور الواقعية',
+          rightSections: [
+            {
+              heading: 'الأقاليم المناخية الأربعة في القارة',
+              items: [
+                '• المناخ الاستوائي: حار ورطب وغزير الأمطار في الجزر التي يمر بها خط الاستواء.',
+                '• المناخ الصحراوي: حار وجاف، يسود وسط وغرب أستراليا.',
+                '• المناخ المداري: ارتفاع الحرارة وفصل ممطر وآخر جاف في الجزر وشمال أستراليا.',
+                '• المناخ المحيطي المعتدل: معتدل وممطر في جنوب شرق أستراليا ونيوزيلندا.',
+              ],
+            },
+          ],
+          leftTitle: 'خريطة وصور الأقاليم المناخية',
+          leftSubtitle: '6 مشاهد حية للمناخات الاستوائية والمدارية والصحراوية والمحيطية',
+          leftSections: [],
+          mapType: 'climate',
+          hotspots: [
+            {
+              id: 'climate-equatorial',
+              pageSide: 'right',
+              rect: { x: 0.08, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.equatorialRainforest,
+              title: 'المناخ الاستوائي (غزير الأمطار)',
+              category: 'حار ورطب · خط الاستواء',
+              coordinates: '4.50° S · 144.00° E',
+              caption: 'غابات مطيرة كثيفة وأمطار استوائية غزيرة طوال العام في الجزر القريبة من خط الاستواء.',
+              facts: [
+                'يسود الجزر التي يمر بها خط الاستواء مثل بابوا غينيا الجديدة وجزر شمال ميلانيزيا.',
+                'يتميز بحرارة مرتفعة ورطوبة عالية وأمطار غزيرة مستمرة.',
+              ],
+              accentHex: '#10b981',
+            },
+            {
+              id: 'climate-tropical',
+              pageSide: 'right',
+              rect: { x: 0.52, y: 0.62, w: 0.40, h: 0.24 },
+              imageUrl: IMAGES.tropicalSavanna,
+              title: 'المناخ المداري (شمال أستراليا)',
+              category: 'فصل ممطر وفصل جاف · المداري',
+              coordinates: '12.66° S · 132.84° E',
+              caption: 'سافانا مدارية ومستنقعات موسمية في شمال أستراليا وأجزاء واسعة من الجزر.',
+              facts: [
+                'يتصف بارتفاع درجة الحرارة مع تعاقب فصل ممطر وآخر جاف.',
+                'ينتشر في شمال أستراليا وأغلب جزر أوقيانوسيا المدارية.',
+              ],
+              accentHex: '#84cc16',
+            },
+            {
+              id: 'climate-desert',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.43, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.uluruDesert,
+              title: 'المناخ الصحراوي (وسط وغرب أستراليا)',
+              category: 'حار وجاف · أستراليا الداخلية',
+              coordinates: '25.34° S · 131.03° E',
+              caption: 'نطاق الجفاف والحرارة الشديدة في قلب وغرب أستراليا حول صحراء فكتوريا وأولورو.',
+              facts: [
+                'يسود وسط وغرب أستراليا بعيداً عن المؤثرات البحرية الرطبة.',
+                'يتميز بندرة الأمطار وارتفاع المدى الحراري اليومي.',
+              ],
+              accentHex: '#f59e0b',
+            },
+            {
+              id: 'climate-oceanic-nz',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.43, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.newZealandFjords,
+              title: 'المناخ المحيطي المعتدل (نيوزيلندا)',
+              category: 'معتدل وممطر · جنوب شرق القارة',
+              coordinates: '43.59° S · 170.14° E',
+              caption: 'مراعي خضراء وسواحل باردة معتدلة تسود نيوزيلندا وجنوب شرق أستراليا.',
+              facts: [
+                'يسود جنوب شرق أستراليا ونيوزيلندا بمناخ معتدل الحرارة وغزير الرطوبة.',
+                'تهب عليه الرياح العكسية المحيطية الممطرة.',
+              ],
+              accentHex: '#38bdf8',
+            },
+            {
+              id: 'climate-oceanic-aus',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.68, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.oceanicSeAustralia,
+              title: 'المحيطي المعتدل بجنوب شرق أستراليا',
+              category: 'معتدل وممطر · جنوب شرق أستراليا',
+              coordinates: '37.20° S · 146.50° E',
+              caption: 'غابات أوكالبتوس ضبابية وأنهار دائمة في جنوب شرق أستراليا بفضل الأمطار المعتدلة.',
+              facts: [
+                'يمتد المناخ المحيطي المعتدل على السواحل والأودية الجنوبية الشرقية لأستراليا.',
+                'يوفر بيئة خصبة للغابات والأنهار مقارنة بالداخل الصحراوي.',
+              ],
+              accentHex: '#22d3ee',
+            },
+            {
+              id: 'climate-pacific-islands',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.68, w: 0.40, h: 0.19 },
+              imageUrl: IMAGES.pacificTradeWinds,
+              title: 'المناخ البحري بالجزر الاستوائية',
+              category: 'رطب ودافئ · جزر المحيط الهادي',
+              coordinates: '17.71° S · 178.06° E',
+              caption: 'سحب ركامية محيطية وأشعة شمس استوائية تلطف حرارة الجزر البركانية والمرجانية.',
+              facts: [
+                'تحيط المياه المحيطية بآلاف الجزر مما يقلل التطرف الحراري.',
+                'تتلقى السفوح الجبلية المواجهة للرياح أمطاراً وفيرة.',
+              ],
+              accentHex: '#34d399',
+            },
+          ],
+        },
+        {
+          id: 4,
+          shortTitle: 'المصطلحات',
+          chapterLabel: 'الفصل الرابع · المصطلحات والجغرافيا البشرية',
+          rightTitle: 'شرح المصطلحات الجغرافية الأساسية',
+          rightSubtitle: 'المفاهيم المعتمدة ومجموعات الجزر في أوقيانوسيا',
+          rightSections: [
+            {
+              heading: 'المصطلحات والأعلام',
+              items: [
+                '• جيمس كوك: بحّار بريطاني ومكتشف قارة أوقيانوسيا.',
+                '• أوقيانوسيا: تعني البحر الذي يحيط بالأرض.',
+                '• أرخبيل: مجموعة الجزر المتقاربة في المحيط.',
+                '• ميلانيزيا: أرض الجزر السوداء (غينيا الجديدة، كالدونيا الجديدة، سليمان، فيجي).',
+                '• ميكرونيزيا: أرض الجزر الصغيرة (جزر المارشال وماريانا).',
+                '• بولينيزيا: أرض الجزر الكثيرة (تاهيتي، هاواي، نيوزيلندا).',
+              ],
+            },
+          ],
+          leftTitle: 'خريطة المجموعات الجزرية والاستكشاف',
+          leftSubtitle: 'اضغط على الصورة لإسقاط الهولوغرام التاريخي والجغرافي',
+          leftSections: [],
+          mapType: 'archipelagos',
+          hotspots: [
+            {
+              id: 'james-cook',
+              pageSide: 'left',
+              rect: { x: 0.08, y: 0.56, w: 0.40, h: 0.28 },
+              imageUrl: IMAGES.jamesCookShip,
+              title: 'رحلات القبطان جيمس كوك',
+              category: 'تاريخ الاستكشاف · القرن 18',
+              coordinates: '20.00° S · 149.00° E',
+              caption: 'السفينة البريطانية HMS Endeavour بقيادة جيمس كوك مكتشف قارة أوقيانوسيا.',
+              facts: [
+                'قاد البحّار البريطاني جيمس كوك رحلات استكشافية كبرى في المحيط الهادي.',
+                'رسم خرائط دقيقة لنيوزيلندا والساحل الشرقي لأستراليا وجزر المحيط الهادي.',
+              ],
+              accentHex: '#fbbf24',
+            },
+            {
+              id: 'solomon-archipelago',
+              pageSide: 'left',
+              rect: { x: 0.52, y: 0.56, w: 0.40, h: 0.28 },
+              imageUrl: IMAGES.solomonArchipelago,
+              title: 'أرخبيل جزر سليمان والمجموعات الثلاث',
+              category: 'أرخبيل جزر · ميلانيزيا وميكرونيزيا وبولينيزيا',
+              coordinates: '9.64° S · 160.15° E',
+              caption: 'منظر جوي لأرخبيل جزر سليمان يوضح تجمع الجزر المتقاربة وسط المحيط الهادي.',
+              facts: [
+                'الأرخبيل هو مجموعة الجزر المتجاورة في البحر أو المحيط.',
+                'تنقسم جزر أوقيانوسيا إلى: ميلانيزيا، ميكرونيزيا، وبولينيزيا.',
+              ],
+              accentHex: '#22d3ee',
+            },
+          ],
+        },
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          topicId: 'location',
+          topic: 'الموقع الفلكي والجغرافي والمساحة',
+          question: 'بين أيّ خطي طول تمتد قارة أوقيانوسيا فلكياً؟',
+          options: [
+            'بين خطي طول 113° و 179° شرقاً',
+            'بين خطي طول 20° و 85° غرباً',
+            'بين خطي طول 45° و 105° شرقاً',
+            'بين خطي طول 10° شرقاً و 60° غرباً',
+          ],
+          correctIndex: 0,
+          explanation: 'تمتد قارة أوقيانوسيا فلكياً بين خطي طول 113° و 179° شرق خط غرينتش.',
+        },
+        {
+          id: 2,
+          topicId: 'location',
+          topic: 'الموقع الفلكي والجغرافي والمساحة',
+          question: 'ما هي دوائر العرض التي تنحصر بينها قارة أوقيانوسيا؟',
+          options: [
+            'بين 10° شمالاً و 25° جنوباً',
+            'بين 28° شمالاً و 54° جنوباً',
+            'بين 35° شمالاً و 70° شمالاً',
+            'بين 0° و 40° جنوباً فقط',
+          ],
+          correctIndex: 1,
+          explanation: 'تنحصر القارة بين دائرتي عرض 28° شمال خط الاستواء و 54° جنوبه.',
+        },
+        {
+          id: 3,
+          topicId: 'location',
+          topic: 'الموقع الفلكي والجغرافي والمساحة',
+          question: 'كم تبلغ المساحة الإجمالية لقارة أوقيانوسيا وما مساحة أكبر كتلة فيها (أستراليا)؟',
+          options: [
+            '12.5 مليون كم²، وأستراليا 9.2 مليون كم²',
+            '8.5 مليون كم²، وأستراليا حوالي 7.7 مليون كم²',
+            '6.0 مليون كم²، وأستراليا 4.5 مليون كم²',
+            '10.2 مليون كم²، وأستراليا 6.8 مليون كم²',
+          ],
+          correctIndex: 1,
+          explanation: 'تقدر مساحة أوقيانوسيا بـ 8.5 مليون كم²، تمثل أستراليا نحو 7.7 مليون كم²، وبابوا غينيا الجديدة 462 ألف كم²، ونيوزيلندا 268 ألف كم².',
+        },
+        {
+          id: 4,
+          topicId: 'location',
+          topic: 'الموقع الفلكي والجغرافي والمساحة',
+          question: 'أين تقع قارة أوقيانوسيا جغرافياً وإلى كم مجموعة جزرية تُصنّف؟',
+          options: [
+            'في شمال غرب العالم بالمحيط الأطلسي، وتُصنّف إلى مجموعتين',
+            'في جنوب شرق العالم بالمحيط الهادي، وتُصنّف إلى ثلاث مجموعات كبرى',
+            'في وسط المحيط الهندي، وتُصنّف إلى أربع مجموعات',
+            'في القطب الجنوبي، وتُصنّف إلى خمس مجموعات',
+          ],
+          correctIndex: 1,
+          explanation: 'تقع أوقيانوسيا في جنوب شرق العالم منتشرة في المحيط الهادي، وتُصنّف جزرها إلى ثلاث مجموعات: ميلانيزيا، ميكرونيزيا، بولينيزيا.',
+        },
+        {
+          id: 5,
+          topicId: 'islands',
+          topic: 'طبيعة الجزر',
+          question: 'أيّ من الجزر التالية تنتمي إلى فئة الجزر البركانية؟',
+          options: [
+            'جزر فيجي وجزر هاواي',
+            'جزر المارشال وماريانا',
+            'أستراليا وكالدونيا الجديدة',
+            'نيوزيلندا وجزر المارشال',
+          ],
+          correctIndex: 0,
+          explanation: 'تكونت الجزر البركانية بفعل النشاط البركاني ومن أمثلتها جزر فيجي وجزر هاواي.',
+        },
+        {
+          id: 6,
+          topicId: 'islands',
+          topic: 'طبيعة الجزر',
+          question: 'كيف تشكّلت الجزر المرجانية في قارة أوقيانوسيا؟',
+          options: [
+            'بفعل الانفصال القاري عن قارة آسيا',
+            'بفعل الشُّعَب المرجانية وبقايا الكائنات الحية',
+            'بفعل الزلازل القارية والانهيارات الثلجية',
+            'بفعل تراكم الرمال الصحراوية',
+          ],
+          correctIndex: 1,
+          explanation: 'تشكّلت الجزر المرجانية بفعل الشُّعَب المرجانية وبقايا الكائنات البحرية الحية عبر الزمن.',
+        },
+        {
+          id: 7,
+          topicId: 'islands',
+          topic: 'طبيعة الجزر',
+          question: 'أيّ من الثنائيات التالية يمثل جزرًا مرجانيةً في أوقيانوسيا؟',
+          options: [
+            'فيجي وهاواي',
+            'أستراليا ونيوزيلندا',
+            'جزر المارشال وماريانا',
+            'كالدونيا الجديدة وبابوا غينيا',
+          ],
+          correctIndex: 2,
+          explanation: 'من أشهر أمثلة الجزر المرجانية في أوقيانوسيا: جزر المارشال وجزر ماريانا.',
+        },
+        {
+          id: 8,
+          topicId: 'islands',
+          topic: 'طبيعة الجزر',
+          question: 'ما نوع الجزر التي تشمل غالبية مساحة قارة أوقيانوسيا مثل أستراليا ونيوزيلندا وكالدونيا الجديدة؟',
+          options: [
+            'الجزر البركانية',
+            'الجزر المرجانية',
+            'الجزر القارية',
+            'الجزر الجليدية',
+          ],
+          correctIndex: 2,
+          explanation: 'الجزر القارية تشمل غالبية مساحة القارة، ومن أبرز أمثلتها أستراليا ونيوزيلندا وكالدونيا الجديدة.',
+        },
+        {
+          id: 9,
+          topicId: 'landforms',
+          topic: 'التضاريس والشبكة الهيدروغرافية',
+          question: 'ما أشهر سلسلة جبلية في أستراليا والممتدة في الشمال الشرقي والجنوب؟',
+          options: [
+            'جبال الألب الأسترالية (الحاجز الكبير)',
+            'سلسلة الهضاب الغربية',
+            'جبال صحراء فكتوريا',
+            'سلسلة دارلينج الوسطى',
+          ],
+          correctIndex: 0,
+          explanation: 'تُعد جبال الألب الأسترالية (المعروفة بالحاجز الكبير) أشهر جبال القارة وتمتد في الشمال الشرقي والجنوب الشرقي لأستراليا.',
+        },
+        {
+          id: 10,
+          topicId: 'landforms',
+          topic: 'التضاريس والشبكة الهيدروغرافية',
+          question: 'أين تقع أهم السهول في قارة أوقيانوسيا؟',
+          options: [
+            'السهول الغربية بأستراليا والسهول الشمالية بهاواي',
+            'السهول الوسطى بأستراليا والسهول الجنوبية الشرقية بنيوزيلندا',
+            'سهول المارشال وسهول كالدونيا الجديدة',
+            'السهول الصحراوية غرب فكتوريا',
+          ],
+          correctIndex: 1,
+          explanation: 'أهم السهول في القارة هي السهول الوسطى بأستراليا والسهول الجنوبية الشرقية بنيوزيلندا.',
+        },
+        {
+          id: 11,
+          topicId: 'landforms',
+          topic: 'التضاريس والشبكة الهيدروغرافية',
+          question: 'ما هما أبرز نهرين يمثّلان الشبكة الهيدروغرافية في أستراليا؟',
+          options: [
+            'نهرا كوك وسليمان',
+            'نهرا دارلينج وموراي',
+            'نهرا فكتوريا وتاسمان',
+            'نهرا فيجي وماريانا',
+          ],
+          correctIndex: 1,
+          explanation: 'تتمثل الشبكة الهيدروغرافية الأهم بأستراليا في نهري دارلينج وموراي.',
+        },
+        {
+          id: 12,
+          topicId: 'landforms',
+          topic: 'التضاريس والشبكة الهيدروغرافية',
+          question: 'أيّ إقليمين تضاريسيين يشغلان وسط وغرب أستراليا؟',
+          options: [
+            'جبال الحاجز الكبير والسهول الوسطى',
+            'الهضاب الغربية وصحراء فكتوريا',
+            'السهول الجنوبية الشرقية والجزر البركانية',
+            'حوض دارلينج وساحل تسمانيا',
+          ],
+          correctIndex: 1,
+          explanation: 'تنتشر الهضاب الغربية بأستراليا وصحراء فكتوريا في الأجزاء الوسطى والغربية من القارة.',
+        },
+        {
+          id: 13,
+          topicId: 'climate',
+          topic: 'المناخ والأقاليم المناخية',
+          question: 'ما خصائص المناخ الاستوائي في أوقيانوسيا وأين يسود؟',
+          options: [
+            'بارد وجاف ويسود نيوزيلندا',
+            'حار ورطب وغزير الأمطار ويسود الجزر التي يمر بها خط الاستواء',
+            'حار وجاف ويسود غرب أستراليا',
+            'معتدل قليل الأمطار ويسود شمال أستراليا',
+          ],
+          correctIndex: 1,
+          explanation: 'المناخ الاستوائي حار ورطب وغزير الأمطار طوال السنة ويسود الجزر التي يمر بها خط الاستواء.',
+        },
+        {
+          id: 14,
+          topicId: 'climate',
+          topic: 'المناخ والأقاليم المناخية',
+          question: 'أين يسود المناخ الصحراوي الحار والجاف في قارة أوقيانوسيا؟',
+          options: [
+            'في جزر نيوزيلندا والسهول الجنوبية الشرقية',
+            'في وسط وغرب أستراليا',
+            'في جزر سليمان وفيجي',
+            'في الساحل الشمالي لنيوزيلندا',
+          ],
+          correctIndex: 1,
+          explanation: 'يسود المناخ الصحراوي الحار والجاف وسط وغرب أستراليا حيث تمتد صحراء فكتوريا والهضاب الغربية.',
+        },
+        {
+          id: 15,
+          topicId: 'climate',
+          topic: 'المناخ والأقاليم المناخية',
+          question: 'ما الإقليم المناخي الذي يتميز بارتفاع الحرارة وفصل ممطر وآخر جاف في شمال أستراليا وأجزاء واسعة من الجزر؟',
+          options: [
+            'المناخ المحيطي المعتدل',
+            'المناخ المداري',
+            'المناخ الصحراوي',
+            'المناخ الاستوائي',
+          ],
+          correctIndex: 1,
+          explanation: 'يتميز المناخ المداري بارتفاع درجة الحرارة مع تعاقب فصل ممطر وآخر جاف في شمال أستراليا وأجزاء واسعة من الجزر.',
+        },
+        {
+          id: 16,
+          topicId: 'climate',
+          topic: 'المناخ والأقاليم المناخية',
+          question: 'ما نوع المناخ السائد في جنوب شرق أستراليا ونيوزيلندا؟',
+          options: [
+            'مناخ محيطي معتدل وممطر',
+            'مناخ صحراوي جاف',
+            'مناخ استوائي شديد الرطوبة',
+            'مناخ قطبي شديد البرودة',
+          ],
+          correctIndex: 0,
+          explanation: 'يسود في جنوب شرق أستراليا ونيوزيلندا مناخ محيطي معتدل وممطر.',
+        },
+        {
+          id: 17,
+          topicId: 'terms',
+          topic: 'المصطلحات والاستكشاف',
+          question: 'من هو البحّار البريطاني مكتشف قارة أوقيانوسيا، وما معنى كلمة «أوقيانوسيا»؟',
+          options: [
+            'ماجلان — وتعني الجزر المتفرقة',
+            'جيمس كوك — وتعني البحر الذي يحيط بالأرض',
+            'فاسكو دا غاما — وتعني الأرض الجنوبية',
+            'أمريكو فسبوتشي — وتعني القارة الجديدة',
+          ],
+          correctIndex: 1,
+          explanation: 'مكتشف قارة أوقيانوسيا هو البحّار البريطاني جيمس كوك، وتعني أوقيانوسيا البحر الذي يحيط بالأرض.',
+        },
+        {
+          id: 18,
+          topicId: 'terms',
+          topic: 'المصطلحات والاستكشاف',
+          question: 'ما المقصود بمصطلح «أرخبيل» في الجغرافيا؟',
+          options: [
+            'جبل بركاني منفرد وسط المحيط',
+            'مجموعة الجزر المتقاربة في البحر أو المحيط',
+            'نهر موسمي يصب في الصحراء',
+            'تيار بحري بارد جنوب أستراليا',
+          ],
+          correctIndex: 1,
+          explanation: 'الأرخبيل يعني مجموعة الجزر، وتُعد قارة أوقيانوسيا أرخبيلاً كبيراً في المحيط الهادي.',
+        },
+        {
+          id: 19,
+          topicId: 'terms',
+          topic: 'المصطلحات والاستكشاف',
+          question: 'ماذا تعني «ميلانيزيا» وأبرز الجزر التابعة لها؟',
+          options: [
+            'أرض الجزر الصغيرة — وتضم المارشال وماريانا',
+            'أرض الجزر السوداء — وتضم غينيا الجديدة وكالدونيا الجديدة',
+            'أرض الجزر الكثيرة — وتضم تاهيتي وهاواي',
+            'أرض الجزر القارية — وتضم تسمانيا فقط',
+          ],
+          correctIndex: 1,
+          explanation: 'ميلانيزيا تعني «أرض الجزر السوداء» وتضم غينيا الجديدة وكالدونيا الجديدة وجزر سليمان وفيجي.',
+        },
+        {
+          id: 20,
+          topicId: 'terms',
+          topic: 'المصطلحات والاستكشاف',
+          question: 'ما الفرق بين «ميكرونيزيا» و«بولينيزيا» في درس أوقيانوسيا؟',
+          options: [
+            'ميكرونيزيا: أرض الجزر الصغيرة (المارشال وماريانا)، وبولينيزيا: أرض الجزر الكثيرة (تاهيتي وهاواي ونيوزيلندا)',
+            'ميكرونيزيا: أرض الجزر الكثيرة، وبولينيزيا: أرض الجزر السوداء',
+            'ميكرونيزيا تضم أستراليا فقط، وبولينيزيا تضم غينيا الجديدة فقط',
+            'كلاهما يعنيان الجزر القارية الكبيرة',
+          ],
+          correctIndex: 0,
+          explanation: 'ميكرونيزيا تعني أرض الجزر الصغيرة (المارشال وماريانا)، بينما بولينيزيا تعني أرض الجزر الكثيرة (تاهيتي وهاواي ونيوزيلندا).',
+        },
+      ];
+
+      const soundFX = {
+        ctx: null,
+        muted: false,
+        getContext() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        playPageTurn() {
+          const ctx = this.getContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * 0.14;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(750, now);
+          filter.frequency.exponentialRampToValueAtTime(1600, now + 0.18);
+          filter.Q.value = 1.4;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        },
+        playHologramActivate() {
+          const ctx = this.getContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const freqs = [523.25, 783.99, 1046.5];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 2 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f * 0.85, now + idx * 0.045);
+            osc.frequency.exponentialRampToValueAtTime(f, now + idx * 0.045 + 0.18);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+            gain.gain.linearRampToValueAtTime(0.08 / (idx + 1), now + idx * 0.045 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.045 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.045);
+            osc.stop(now + idx * 0.045 + 0.48);
+          });
+        },
+        playHologramClose() {
+          const ctx = this.getContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.2);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        },
+      };
+
+      const imageCache = new Map();
+      const pendingPromises = new Map();
+
+      function loadImageOnce(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.referrerPolicy = 'no-referrer';
+          img.onload = () => {
+            if (img.naturalWidth > 0) {
+              imageCache.set(url, img);
+              resolve(img);
+            } else {
+              reject(new Error('Empty image'));
+            }
+          };
+          img.onerror = (err) => reject(err);
+          img.src = url;
+        });
+      }
+
+      function preloadImage(url) {
+        if (imageCache.has(url)) {
+          const cached = imageCache.get(url);
+          if (cached.complete && cached.naturalWidth > 0) {
+            return Promise.resolve(cached);
+          }
+        }
+        if (pendingPromises.has(url)) {
+          return pendingPromises.get(url);
+        }
+        const p = loadImageOnce(url)
+          .catch(() => new Promise((r) => setTimeout(r, 850)).then(() => loadImageOnce(url)))
+          .catch((err) => {
+            pendingPromises.delete(url);
+            throw err;
+          });
+        pendingPromises.set(url, p);
+        return p;
+      }
+
+      function wrapRtlText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        let currentY = y;
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? `${line} ${words[i]}` : words[i];
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && line) {
+            ctx.fillText(line, x, currentY);
+            line = words[i];
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, currentY);
+          currentY += lineHeight;
+        }
+        return currentY;
+      }
+
+      function drawParchmentBase(ctx, w, h, isRightPage) {
+        const grad = ctx.createLinearGradient(isRightPage ? 0 : w, 0, isRightPage ? w : 0, 0);
+        if (isRightPage) {
+          grad.addColorStop(0, '#cfc2a6');
+          grad.addColorStop(0.05, '#efe5d0');
+          grad.addColorStop(0.18, '#f8f2e4');
+          grad.addColorStop(1, '#f3ebd8');
+        } else {
+          grad.addColorStop(0, '#f3ebd8');
+          grad.addColorStop(0.82, '#f8f2e4');
+          grad.addColorStop(0.95, '#efe5d0');
+          grad.addColorStop(1, '#cfc2a6');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(120, 95, 60, 0.035)';
+        for (let i = 0; i < 650; i++) {
+          const rx = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+          const ry = (Math.sin(i * 78.233) * 24634.6345) % 1;
+          ctx.fillRect(Math.abs(rx) * w, Math.abs(ry) * h, 2, 2);
+        }
+
+        ctx.strokeStyle = 'rgba(162, 125, 58, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 36, w - 72, h - 72);
+        ctx.strokeStyle = 'rgba(162, 125, 58, 0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(46, 46, w - 92, h - 92);
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.strokeStyle = 'rgba(162, 125, 58, 0.06)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 170, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 145, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let a = 0; a < 8; a++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath();
+          ctx.moveTo(0, -180);
+          ctx.lineTo(0, 180);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawMiniOceaniaMap(ctx, x, y, w, h, mapType) {
+        ctx.save();
+        const oceanGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+        oceanGrad.addColorStop(0, '#0a2d4d');
+        oceanGrad.addColorStop(1, '#071d33');
+        ctx.fillStyle = oceanGrad;
+        ctx.fillRect(x, y, w, h);
+
+        const padL = 56, padR = 54, padT = 30, padB = 30;
+        const px = x + padL, py = y + padT, pw = w - padL - padR, ph = h - padT - padB;
+
+        ctx.strokeStyle = '#c9a35b';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(x, y, w, h);
+        ctx.strokeStyle = 'rgba(201, 163, 91, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(px, py, pw, ph);
+
+        const longitudes = [
+          { label: '113°E', frac: 0.08 },
+          { label: '135°E', frac: 0.36 },
+          { label: '155°E', frac: 0.64 },
+          { label: '179°E', frac: 0.94 },
+        ];
+        ctx.font = 'bold 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        longitudes.forEach((lon) => {
+          const gx = px + pw * lon.frac;
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(gx, py);
+          ctx.lineTo(gx, py + ph);
+          ctx.stroke();
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillText(lon.label, gx, y + 20);
+          ctx.fillText(lon.label, gx, y + h - 10);
+        });
+
+        const latitudes = [
+          { label: '28°N', frac: 0.06, dashed: false, color: 'rgba(125, 211, 252, 0.25)' },
+          { label: '0° استواء', frac: 0.34, dashed: true, color: 'rgba(251, 191, 36, 0.65)' },
+          { label: '23.5°S', frac: 0.62, dashed: true, color: 'rgba(248, 113, 113, 0.45)' },
+          { label: '54°S', frac: 0.94, dashed: false, color: 'rgba(125, 211, 252, 0.25)' },
+        ];
+        latitudes.forEach((lat) => {
+          const gy = py + ph * lat.frac;
+          ctx.save();
+          if (lat.dashed) ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = lat.color;
+          ctx.lineWidth = lat.dashed ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.moveTo(px, gy);
+          ctx.lineTo(px + pw, gy);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = lat.dashed ? '#fde68a' : '#bae6fd';
+          ctx.font = 'bold 11px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(lat.label, x + padL / 2, gy + 4);
+          ctx.fillText(lat.label, x + w - padR / 2, gy + 4);
+        });
+
+        const drawAusPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(px + pw * 0.11, py + ph * 0.56);
+          ctx.lineTo(px + pw * 0.20, py + ph * 0.44);
+          ctx.lineTo(px + pw * 0.31, py + ph * 0.41);
+          ctx.lineTo(px + pw * 0.36, py + ph * 0.48);
+          ctx.lineTo(px + pw * 0.43, py + ph * 0.40);
+          ctx.lineTo(px + pw * 0.52, py + ph * 0.55);
+          ctx.lineTo(px + pw * 0.54, py + ph * 0.74);
+          ctx.lineTo(px + pw * 0.44, py + ph * 0.82);
+          ctx.lineTo(px + pw * 0.34, py + ph * 0.76);
+          ctx.lineTo(px + pw * 0.20, py + ph * 0.78);
+          ctx.lineTo(px + pw * 0.10, py + ph * 0.70);
+          ctx.closePath();
+        };
+
+        drawAusPath();
+        ctx.fillStyle = mapType === 'climate' ? '#eab308' : '#74b868';
+        ctx.fill();
+        ctx.strokeStyle = '#0f291e';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px + pw * 0.48, py + ph * 0.87, 10, 0, Math.PI * 2);
+        ctx.fillStyle = mapType === 'climate' ? '#38bdf8' : '#74b868';
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = mapType === 'climate' ? '#10b981' : '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(px + pw * 0.36, py + ph * 0.32);
+        ctx.lineTo(px + pw * 0.52, py + ph * 0.35);
+        ctx.lineTo(px + pw * 0.49, py + ph * 0.39);
+        ctx.lineTo(px + pw * 0.35, py + ph * 0.37);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = mapType === 'climate' ? '#38bdf8' : '#4ade80';
+        ctx.beginPath();
+        ctx.ellipse(px + pw * 0.82, py + ph * 0.76, 10, 22, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(px + pw * 0.77, py + ph * 0.86, 9, 24, 0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (mapType === 'landforms') {
+          ctx.save();
+          drawAusPath();
+          ctx.clip();
+          ctx.fillStyle = '#c27832';
+          ctx.fillRect(px + pw * 0.08, py + ph * 0.42, pw * 0.21, ph * 0.38);
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.ellipse(px + pw * 0.25, py + ph * 0.65, pw * 0.11, ph * 0.10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#65a30d';
+          ctx.fillRect(px + pw * 0.30, py + ph * 0.44, pw * 0.15, ph * 0.36);
+          ctx.fillStyle = '#78350f';
+          ctx.beginPath();
+          ctx.moveTo(px + pw * 0.45, py + ph * 0.41);
+          ctx.quadraticCurveTo(px + pw * 0.54, py + ph * 0.60, px + pw * 0.49, py + ph * 0.80);
+          ctx.lineTo(px + pw * 0.44, py + ph * 0.79);
+          ctx.quadraticCurveTo(px + pw * 0.48, py + ph * 0.60, px + pw * 0.42, py + ph * 0.43);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(px + pw * 0.47, py + ph * 0.56);
+          ctx.quadraticCurveTo(px + pw * 0.40, py + ph * 0.66, px + pw * 0.38, py + ph * 0.77);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(px + pw * 0.47, py + ph * 0.73);
+          ctx.quadraticCurveTo(px + pw * 0.42, py + ph * 0.75, px + pw * 0.38, py + ph * 0.77);
+          ctx.stroke();
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 14px Cairo, sans-serif';
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillText('الهضاب الغربية', px + pw * 0.19, py + ph * 0.56);
+          ctx.fillText('صحراء فكتوريا', px + pw * 0.25, py + ph * 0.69);
+          ctx.fillStyle = '#ecfccb';
+          ctx.fillText('السهول الوسطى', px + pw * 0.37, py + ph * 0.57);
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillText('دارلينج وموراي', px + pw * 0.35, py + ph * 0.71);
+          ctx.fillStyle = '#fde68a';
+          ctx.fillText('الألب الأسترالية', px + pw * 0.58, py + ph * 0.63);
+          ctx.fillText('(الحاجز الكبير)', px + pw * 0.58, py + ph * 0.69);
+          ctx.fillStyle = '#86efac';
+          ctx.fillText('السهول الجنوبية', px + pw * 0.79, py + ph * 0.66);
+          ctx.fillText('الشرقية (نيوزيلندا)', px + pw * 0.79, py + ph * 0.71);
+        } else if (mapType === 'climate') {
+          ctx.save();
+          drawAusPath();
+          ctx.clip();
+          ctx.fillStyle = '#d97706';
+          ctx.fillRect(px + pw * 0.08, py + ph * 0.52, pw * 0.34, ph * 0.27);
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(px + pw * 0.08, py + ph * 0.38, pw * 0.46, ph * 0.15);
+          ctx.fillStyle = '#0284c7';
+          ctx.fillRect(px + pw * 0.38, py + ph * 0.69, pw * 0.18, ph * 0.15);
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+          ctx.fillRect(px, py + ph * 0.25, pw, ph * 0.16);
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 14px Cairo, sans-serif';
+          ctx.fillStyle = '#6ee7b7';
+          ctx.fillText('إقليم استوائي (خط الاستواء)', px + pw * 0.55, py + ph * 0.29);
+          ctx.fillStyle = '#bbf7d0';
+          ctx.fillText('مناخ مداري', px + pw * 0.33, py + ph * 0.47);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillText('مناخ صحراوي', px + pw * 0.26, py + ph * 0.64);
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillText('محيطي معتدل', px + pw * 0.72, py + ph * 0.80);
+        }
+
+        const islandDots = [
+          [0.57, 0.38], [0.62, 0.42], [0.68, 0.47], [0.73, 0.45],
+          [0.44, 0.19], [0.54, 0.18], [0.63, 0.22], [0.70, 0.25],
+          [0.80, 0.36], [0.87, 0.44], [0.91, 0.52], [0.83, 0.55],
+        ];
+        ctx.fillStyle = '#fde68a';
+        islandDots.forEach(([ix, iy]) => {
+          ctx.beginPath();
+          ctx.arc(px + pw * ix, py + ph * iy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (mapType === 'archipelagos') {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(px + pw * 0.58, py + ph * 0.21, 115, 32, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
+          ctx.beginPath();
+          ctx.ellipse(px + pw * 0.58, py + ph * 0.41, 115, 42, 0.22, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+          ctx.beginPath();
+          ctx.ellipse(px + pw * 0.82, py + ph * 0.58, 72, 96, -0.15, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        if (mapType === 'oceania_overview' || mapType === 'archipelagos') {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 19px Cairo, sans-serif';
+          ctx.fillText('أستراليا', px + pw * 0.31, py + ph * 0.61);
+          if (mapType === 'oceania_overview') {
+            ctx.font = 'bold 13px Cairo, sans-serif';
+            ctx.fillText('7.7 م كم²', px + pw * 0.31, py + ph * 0.68);
+            ctx.fillStyle = '#a7f3d0';
+            ctx.fillText('بابوا غينيا (462 ألف)', px + pw * 0.44, py + ph * 0.30);
+            ctx.fillText('نيوزيلندا (268 ألف)', px + pw * 0.78, py + ph * 0.95);
+          }
+        }
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = 'bold 15px Cairo, sans-serif';
+        ctx.fillText('المحيط الهادي', px + pw * 0.80, py + ph * 0.14);
+        ctx.fillText('المحيط الهندي', px + pw * 0.12, py + ph * 0.88);
+
+        if (mapType === 'archipelagos') {
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText('ميكرونيزيا', px + pw * 0.58, py + ph * 0.12);
+          ctx.fillStyle = '#6ee7b7';
+          ctx.fillText('ميلانيزيا', px + pw * 0.60, py + ph * 0.51);
+          ctx.fillStyle = '#fcd34d';
+          ctx.fillText('بولينيزيا', px + pw * 0.86, py + ph * 0.38);
+        }
+
+        if (mapType === 'landforms' || mapType === 'climate') {
+          const legW = 148;
+          const legH = mapType === 'landforms' ? 88 : 74;
+          const lx = px + 8;
+          const ly = py + ph - legH - 8;
+          ctx.fillStyle = 'rgba(8, 16, 28, 0.85)';
+          ctx.fillRect(lx, ly, legW, legH);
+          ctx.strokeStyle = 'rgba(201, 163, 91, 0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(lx, ly, legW, legH);
+
+          const legendItems = mapType === 'landforms'
+            ? [
+                { color: '#78350f', label: 'جبال الحاجز الكبير' },
+                { color: '#c27832', label: 'الهضاب الغربية' },
+                { color: '#65a30d', label: 'السهول الوسطى والجنوبية' },
+                { color: '#f59e0b', label: 'صحراء فكتوريا' },
+                { color: '#38bdf8', label: 'نهرا دارلينج وموراي' },
+              ]
+            : [
+                { color: '#10b981', label: 'مناخ استوائي' },
+                { color: '#22c55e', label: 'مناخ مداري' },
+                { color: '#d97706', label: 'مناخ صحراوي' },
+                { color: '#0284c7', label: 'محيطي معتدل' },
+              ];
+
+          ctx.textAlign = 'right';
+          ctx.font = 'bold 11px Cairo, sans-serif';
+          legendItems.forEach((item, idx) => {
+            const iy = ly + 15 + idx * 16;
+            ctx.fillStyle = item.color;
+            ctx.fillRect(lx + legW - 18, iy - 8, 10, 10);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText(item.label, lx + legW - 24, iy + 1);
+          });
+        }
+        ctx.restore();
+      }
+
+      function drawCoverCanvas(canvas) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#0a2240');
+        bg.addColorStop(0.5, '#0e3259');
+        bg.addColorStop(1, '#07172c');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.025)';
+        for (let i = 0; i < 1800; i++) {
+          const px = Math.abs(Math.sin(i * 19.31) * 91234) % w;
+          const py = Math.abs(Math.cos(i * 41.17) * 53219) % h;
+          ctx.fillRect(px, py, 2, 2);
+        }
+
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(48, 48, w - 96, h - 96);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(68, 68, w - 136, h - 136);
+
+        ctx.fillStyle = '#d4af37';
+        [[68, 68], [w - 68, 68], [68, h - 68], [w - 68, h - 68]].forEach(([cx, cy]) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.save();
+        ctx.translate(w / 2, h * 0.54);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 230, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 200, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#e5c158';
+        ctx.beginPath();
+        ctx.moveTo(-125, 10);
+        ctx.lineTo(-75, -55);
+        ctx.lineTo(-20, -65);
+        ctx.lineTo(15, -35);
+        ctx.lineTo(45, -72);
+        ctx.lineTo(95, 5);
+        ctx.lineTo(100, 90);
+        ctx.lineTo(50, 125);
+        ctx.lineTo(-5, 95);
+        ctx.lineTo(-70, 102);
+        ctx.lineTo(-128, 70);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(148, 95, 12, 32, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(122, 142, 11, 28, 0.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        [[-20, -135], [35, -142], [90, -125], [135, -95], [160, -45], [105, -60], [50, -102]].forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f5d97e';
+        ctx.font = 'bold 88px Amiri, Cairo, serif';
+        ctx.fillText('أطلس الجغرافيا', w / 2, 220);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 50px Cairo, sans-serif';
+        ctx.fillText('قارة أوقيانوسيا', w / 2, 305);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 28px Cairo, sans-serif';
+        ctx.fillText('الوضعية التعليمية الأولى · الخصائص الطبيعية والهولوغرام التفاعلي', w / 2, 370);
+
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(w / 2 - 240, h - 220, 480, 74, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = 'bold 30px Cairo, sans-serif';
+        ctx.fillText('المس الغلاف لفتح الكتاب ثلاثي الأبعاد', w / 2, h - 173);
+      }
+
+      function createCoverTexture(anisotropy) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1360;
+        drawCoverCanvas(canvas);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = anisotropy;
+        return { texture: tex, canvas };
+      }
+
+      function drawHotspotPlates(ctx, w, h, hotspots, compactMode) {
+        const labelPad = compactMode ? 52 : 70;
+        for (const hotspot of hotspots) {
+          const px = hotspot.rect.x * w;
+          const py = hotspot.rect.y * h;
+          const pw = hotspot.rect.w * w;
+          const ph = hotspot.rect.h * h;
+
+          ctx.fillStyle = '#0b1628';
+          ctx.beginPath();
+          ctx.roundRect(px - 8, py - 8, pw + 16, ph + labelPad, 12);
+          ctx.fill();
+
+          ctx.strokeStyle = hotspot.accentHex;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(px - 8, py - 8, pw + 16, ph + labelPad, 12);
+          ctx.stroke();
+
+          const img = imageCache.get(hotspot.imageUrl);
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 7);
+          ctx.clip();
+
+          if (img && img.complete && img.naturalWidth > 0) {
+            const imgAspect = img.naturalWidth / img.naturalHeight;
+            const boxAspect = pw / ph;
+            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+            if (imgAspect > boxAspect) {
+              sw = img.naturalHeight * boxAspect;
+              sx = (img.naturalWidth - sw) / 2;
+            } else {
+              sh = img.naturalWidth / boxAspect;
+              sy = (img.naturalHeight - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, px, py, pw, ph);
+          } else {
+            const phGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+            phGrad.addColorStop(0, '#0f2942');
+            phGrad.addColorStop(1, '#164e63');
+            ctx.fillStyle = phGrad;
+            ctx.fillRect(px, py, pw, ph);
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.lineWidth = 2;
+          const cLen = 14;
+          ctx.beginPath();
+          ctx.moveTo(px + 5, py + 5 + cLen);
+          ctx.lineTo(px + 5, py + 5);
+          ctx.lineTo(px + 5 + cLen, py + 5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(px + pw - 5 - cLen, py + 5);
+          ctx.lineTo(px + pw - 5, py + 5);
+          ctx.lineTo(px + pw - 5, py + 5 + cLen);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = compactMode ? 'bold 17px Cairo, sans-serif' : 'bold 19px Cairo, sans-serif';
+          ctx.fillText(hotspot.title, px + pw / 2, py + ph + (compactMode ? 20 : 25), pw - 10);
+          ctx.fillStyle = hotspot.accentHex;
+          ctx.font = compactMode ? 'bold 13px Cairo, sans-serif' : 'bold 15px Cairo, sans-serif';
+          ctx.fillText('المس لإسقاط الهولوغرام ✦', px + pw / 2, py + ph + (compactMode ? 40 : 49));
+          ctx.restore();
+        }
+      }
+
+      function drawRightPageCanvas(canvas, spread) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+
+        drawParchmentBase(ctx, w, h, true);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+
+        const rightHotspots = spread.hotspots.filter((spot) => spot.pageSide === 'right');
+        const hasRightPlates = rightHotspots.length > 0;
+
+        ctx.fillStyle = '#0369a1';
+        ctx.font = 'bold 23px Cairo, sans-serif';
+        ctx.fillText(spread.chapterLabel, w - 84, 102);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = hasRightPlates ? 'bold 38px Amiri, Cairo, serif' : 'bold 44px Amiri, Cairo, serif';
+        const afterTitleY = wrapRtlText(ctx, spread.rightTitle, w - 84, 158, w - 168, 48);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 22px Cairo, sans-serif';
+        let cursorY = wrapRtlText(ctx, spread.rightSubtitle, w - 84, afterTitleY + 4, w - 168, 32);
+
+        ctx.strokeStyle = 'rgba(162, 125, 58, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(84, cursorY + 6);
+        ctx.lineTo(w - 84, cursorY + 6);
+        ctx.stroke();
+        cursorY += 38;
+
+        for (const section of spread.rightSections) {
+          ctx.fillStyle = 'rgba(14, 116, 144, 0.10)';
+          ctx.fillRect(84, cursorY - 26, w - 168, 40);
+          ctx.fillStyle = '#0e7490';
+          ctx.font = hasRightPlates ? 'bold 25px Cairo, sans-serif' : 'bold 29px Cairo, sans-serif';
+          ctx.fillText(section.heading, w - 100, cursorY + 2);
+          cursorY += 44;
+
+          ctx.fillStyle = '#1e293b';
+          ctx.font = hasRightPlates ? '600 22px Cairo, sans-serif' : '600 25px Cairo, sans-serif';
+          for (const item of section.items) {
+            cursorY = wrapRtlText(ctx, item, w - 94, cursorY, w - 188, hasRightPlates ? 33 : 38);
+            cursorY += hasRightPlates ? 6 : 10;
+          }
+          cursorY += hasRightPlates ? 10 : 18;
+        }
+
+        if (hasRightPlates) {
+          drawHotspotPlates(ctx, w, h, rightHotspots, false);
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#78716c';
+        ctx.font = '600 21px Cairo, sans-serif';
+        ctx.fillText(`صفحة ${spread.id * 2 - 1} · أطلس أوقيانوسيا`, w / 2, h - 56);
+      }
+
+      function createRightPageTexture(spread, anisotropy) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1360;
+        drawRightPageCanvas(canvas, spread);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = anisotropy;
+        return { texture: tex, canvas };
+      }
+
+      function drawLeftPageCanvas(canvas, spread) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+
+        drawParchmentBase(ctx, w, h, false);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+
+        const leftHotspots = spread.hotspots.filter((spot) => spot.pageSide === 'left');
+        const isFourGrid = leftHotspots.length > 2;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 36px Amiri, Cairo, serif';
+        ctx.fillText(spread.leftTitle, w - 84, 102);
+
+        ctx.fillStyle = '#0284c7';
+        ctx.font = 'bold 21px Cairo, sans-serif';
+        ctx.fillText(spread.leftSubtitle, w - 84, 140);
+
+        drawMiniOceaniaMap(ctx, 84, 162, w - 168, isFourGrid ? 368 : 440, spread.mapType);
+        drawHotspotPlates(ctx, w, h, leftHotspots, isFourGrid);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#78716c';
+        ctx.font = '600 21px Cairo, sans-serif';
+        ctx.fillText(`صفحة ${spread.id * 2} · المس أي صورة لإسقاط الهولوغرام`, w / 2, h - 56);
+      }
+
+      function createLeftPageTexture(spread, anisotropy) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1360;
+        drawLeftPageCanvas(canvas, spread);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = anisotropy;
+        return { texture: tex, canvas };
+      }
+
+      function createWoodDeskTexture(anisotropy) {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#1b1410';
+        ctx.fillRect(0, 0, size, size);
+        for (let y = 0; y < size; y += 2) {
+          const wave = Math.sin(y * 0.045) * 14 + Math.cos(y * 0.11) * 6;
+          const tone = 22 + Math.floor((Math.sin(y * 0.09 + wave * 0.05) + 1) * 9);
+          ctx.fillStyle = `rgb(${tone + 12}, ${tone + 4}, ${tone})`;
+          ctx.fillRect(0, y, size, 2);
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 3);
+        tex.anisotropy = anisotropy;
+        return tex;
+      }
+
+      function createCompassDialTexture(anisotropy) {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const cx = size / 2, cy = size / 2;
+
+        const bg = ctx.createRadialGradient(cx, cy, 20, cx, cy, 240);
+        bg.addColorStop(0, '#fdf8ec');
+        bg.addColorStop(1, '#dfd1b1');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 250, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#4a3519';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 224, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 36; i++) {
+          const ang = (i / 36) * Math.PI * 2;
+          const r1 = i % 3 === 0 ? 196 : 210;
+          ctx.strokeStyle = '#4a3519';
+          ctx.lineWidth = i % 3 === 0 ? 3 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+          ctx.lineTo(cx + Math.cos(ang) * 222, cy + Math.sin(ang) * 222);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = i === 0 ? '#b91c1c' : '#1e293b';
+          ctx.beginPath();
+          ctx.moveTo(0, -140);
+          ctx.lineTo(22, -22);
+          ctx.lineTo(0, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath();
+          ctx.moveTo(0, -140);
+          ctx.lineTo(-22, -22);
+          ctx.lineTo(0, 0);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 34px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ش', cx, cy - 165);
+        ctx.fillText('ج', cx, cy + 168);
+        ctx.fillText('ق', cx + 168, cy);
+        ctx.fillText('غ', cx - 168, cy);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = anisotropy;
+        return tex;
+      }
+
+      function createGlobeTexture(anisotropy) {
+        const w = 1024, h = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        const ocean = ctx.createLinearGradient(0, 0, 0, h);
+        ocean.addColorStop(0, '#1e4e79');
+        ocean.addColorStop(0.5, '#0c4a6e');
+        ocean.addColorStop(1, '#1e4e79');
+        ctx.fillStyle = ocean;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += w / 12) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += h / 6) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#84a96c';
+        ctx.beginPath(); ctx.ellipse(240, 175, 65, 85, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(310, 330, 48, 82, 0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(620, 155, 130, 75, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(545, 290, 62, 78, 0, 0, Math.PI * 2); ctx.fill();
+
+        const x113E = w * (0.5 + 113 / 360);
+        const x179E = w * (0.5 + 179 / 360);
+        const y28N = h * ((90 - 28) / 180);
+        const y54S = h * ((90 + 54) / 180);
+
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 5]);
+        ctx.strokeRect(x113E, y28N, x179E - x113E, y54S - y28N);
+        ctx.restore();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.ellipse(x113E + 58, h * 0.64, 46, 30, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.ellipse(x179E - 18, h * 0.72, 11, 22, 0.4, 0, Math.PI * 2); ctx.fill();
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = anisotropy;
+        return tex;
+      }
+
+      const BEAM_VERTEX_SHADER = `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vUv = uv;
+          vNormal = normalize(normalMatrix * normal);
+          vec4 worldPos = modelMatrix * vec4(position, 1.0);
+          vWorldPos = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `;
+
+      const BEAM_FRAGMENT_SHADER = `
+        uniform float uTime;
+        uniform float uProgress;
+        uniform vec3 uColor;
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 viewDir = normalize(cameraPosition - vWorldPos);
+          float fresnel = pow(1.0 - abs(dot(viewDir, vNormal)), 1.4);
+          float vertFade = smoothstep(0.0, 0.14, vUv.y) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
+          float scan = sin((vUv.y * 28.0) - uTime * 4.5) * 0.5 + 0.5;
+          float rays = sin(vUv.x * 32.0 + uTime * 0.8) * 0.5 + 0.5;
+          float alpha = vertFade * (0.28 + 0.35 * fresnel) * (0.65 + 0.35 * scan) * (0.75 + 0.25 * rays) * uProgress;
+          vec3 col = mix(uColor, vec3(0.85, 0.98, 1.0), fresnel * 0.45);
+          gl_FragColor = vec4(col, alpha * 0.58);
+        }
+      `;
+
+      const HOLO_OVERLAY_VERTEX = `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vUv = uv;
+          vNormal = normalize(normalMatrix * normal);
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+
+      const HOLO_OVERLAY_FRAGMENT = `
+        uniform float uTime;
+        uniform float uProgress;
+        uniform vec3 uColor;
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          float edgeX = min(vUv.x, 1.0 - vUv.x);
+          float edgeY = min(vUv.y, 1.0 - vUv.y);
+          float edgeDist = min(edgeX, edgeY);
+          float border = 1.0 - smoothstep(0.0, 0.032, edgeDist);
+          float scanline = sin(vUv.y * 140.0 - uTime * 3.2) * 0.5 + 0.5;
+          float sweep = smoothstep(0.08, 0.0, abs(fract(vUv.y - uTime * 0.32) - 0.5));
+          vec3 viewDir = normalize(cameraPosition - vWorldPos);
+          float fresnel = pow(1.0 - abs(dot(viewDir, vNormal)), 2.2);
+          float alpha = (border * 0.85 + scanline * 0.045 + sweep * 0.16 + fresnel * 0.18) * uProgress;
+          vec3 col = mix(uColor, vec3(0.9, 0.99, 1.0), border * 0.5 + sweep * 0.5);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      function createHologramController(scene, onTextureReady) {
+        const rootGroup = new THREE.Group();
+        rootGroup.visible = false;
+        scene.add(rootGroup);
+
+        const loadedTextures = new Map();
+        const currentOrigin = new THREE.Vector3(0, 0.2, 0);
+        const accentColor = new THREE.Color('#22d3ee');
+        let targetProgress = 0;
+        let progress = 0;
+        let active = false;
+        let requestedUrl = '';
+
+        const emitterGroup = new THREE.Group();
+        rootGroup.add(emitterGroup);
+
+        const emitterRingGeo = new THREE.RingGeometry(0.46, 0.54, 48);
+        emitterRingGeo.rotateX(-Math.PI / 2);
+        const emitterRingMat = new THREE.MeshBasicMaterial({
+          color: 0x22d3ee, transparent: true, opacity: 0.9,
+          side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const emitterRing = new THREE.Mesh(emitterRingGeo, emitterRingMat);
+        emitterGroup.add(emitterRing);
+
+        const innerReticleGeo = new THREE.RingGeometry(0.28, 0.31, 32, 1, 0, Math.PI * 1.4);
+        innerReticleGeo.rotateX(-Math.PI / 2);
+        const innerReticleMat = new THREE.MeshBasicMaterial({
+          color: 0xfbbf24, transparent: true, opacity: 0.85,
+          side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const innerReticle = new THREE.Mesh(innerReticleGeo, innerReticleMat);
+        innerReticle.position.y = 0.005;
+        emitterGroup.add(innerReticle);
+
+        const beamHeight = 2.05;
+        const beamGeo = new THREE.CylinderGeometry(1.22, 0.44, beamHeight, 48, 1, true);
+        beamGeo.translate(0, beamHeight / 2, 0);
+        const beamMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uProgress: { value: 0 },
+            uColor: { value: new THREE.Color('#22d3ee') },
+          },
+          vertexShader: BEAM_VERTEX_SHADER,
+          fragmentShader: BEAM_FRAGMENT_SHADER,
+          transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
+        });
+        const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+        beamMesh.renderOrder = 2;
+        emitterGroup.add(beamMesh);
+
+        const particleCount = 48;
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleSeeds = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          particleSeeds[i * 3] = Math.random();
+          particleSeeds[i * 3 + 1] = Math.random() * Math.PI * 2;
+          particleSeeds[i * 3 + 2] = 0.25 + Math.random() * 0.75;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particleMat = new THREE.PointsMaterial({
+          color: 0x7dd3fc, size: 0.055, transparent: true, opacity: 0.85,
+          blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        emitterGroup.add(particles);
+
+        const displayGroup = new THREE.Group();
+        rootGroup.add(displayGroup);
+
+        const photoW = 2.55;
+        const photoH = 1.91;
+        const photoGeo = new THREE.PlaneGeometry(photoW, photoH);
+        const photoMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff, transparent: true, opacity: 0.96, side: THREE.DoubleSide,
+        });
+        const photoMesh = new THREE.Mesh(photoGeo, photoMat);
+        photoMesh.renderOrder = 3;
+        displayGroup.add(photoMesh);
+
+        const overlayGeo = new THREE.PlaneGeometry(photoW + 0.06, photoH + 0.06);
+        const overlayMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uProgress: { value: 0 },
+            uColor: { value: new THREE.Color('#22d3ee') },
+          },
+          vertexShader: HOLO_OVERLAY_VERTEX,
+          fragmentShader: HOLO_OVERLAY_FRAGMENT,
+          transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
+        });
+        const overlayMesh = new THREE.Mesh(overlayGeo, overlayMat);
+        overlayMesh.position.z = 0.015;
+        overlayMesh.renderOrder = 4;
+        displayGroup.add(overlayMesh);
+
+        const backPlaneGeo = new THREE.PlaneGeometry(photoW + 0.12, photoH + 0.12);
+        const backPlaneMat = new THREE.MeshBasicMaterial({
+          color: 0x0ea5e9, transparent: true, opacity: 0.14,
+          side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const backPlaneMesh = new THREE.Mesh(backPlaneGeo, backPlaneMat);
+        backPlaneMesh.position.z = -0.08;
+        displayGroup.add(backPlaneMesh);
+
+        const bracketMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.9, metalness: 0.7, roughness: 0.25,
+        });
+        const bracketArmH = new THREE.BoxGeometry(0.28, 0.035, 0.04);
+        const bracketArmV = new THREE.BoxGeometry(0.035, 0.28, 0.04);
+        [
+          [-photoW / 2 - 0.04, photoH / 2 + 0.04, 1, -1],
+          [photoW / 2 + 0.04, photoH / 2 + 0.04, -1, -1],
+          [-photoW / 2 - 0.04, -photoH / 2 - 0.04, 1, 1],
+          [photoW / 2 + 0.04, -photoH / 2 - 0.04, -1, 1],
+        ].forEach(([bx, by, sx, sy]) => {
+          const hArm = new THREE.Mesh(bracketArmH, bracketMat);
+          hArm.position.set(bx + sx * 0.12, by, 0.02);
+          const vArm = new THREE.Mesh(bracketArmV, bracketMat);
+          vArm.position.set(bx, by + sy * 0.12, 0.02);
+          displayGroup.add(hArm, vArm);
+        });
+
+        const orbitRing1Geo = new THREE.TorusGeometry(0.88, 0.012, 12, 64);
+        orbitRing1Geo.rotateX(Math.PI / 2);
+        const orbitRingMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.55,
+          blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const orbitRing1 = new THREE.Mesh(orbitRing1Geo, orbitRingMat);
+        orbitRing1.position.y = -photoH / 2 - 0.24;
+        displayGroup.add(orbitRing1);
+
+        const orbitRing2Geo = new THREE.TorusGeometry(0.64, 0.01, 12, 48);
+        orbitRing2Geo.rotateX(Math.PI / 2.2);
+        const orbitRing2 = new THREE.Mesh(orbitRing2Geo, innerReticleMat);
+        orbitRing2.position.y = -photoH / 2 - 0.34;
+        displayGroup.add(orbitRing2);
+
+        const _targetPos = new THREE.Vector3();
+        const _lookPos = new THREE.Vector3();
+
+        function applyImageToHologram(url, img, anisotropy) {
+          let tex = loadedTextures.get(url);
+          if (!tex) {
+            tex = new THREE.Texture(img);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = anisotropy;
+            tex.needsUpdate = true;
+            loadedTextures.set(url, tex);
+          }
+          if (requestedUrl === url) {
+            photoMat.map = tex;
+            photoMat.needsUpdate = true;
+            onTextureReady();
+          }
+        }
+
+        function setTarget(originWorld, imageUrl, accentHex, anisotropy) {
+          currentOrigin.copy(originWorld);
+          accentColor.set(accentHex);
+          requestedUrl = imageUrl;
+
+          emitterRingMat.color.copy(accentColor);
+          beamMat.uniforms.uColor.value.copy(accentColor);
+          overlayMat.uniforms.uColor.value.copy(accentColor);
+          bracketMat.color.copy(accentColor);
+          bracketMat.emissive.copy(accentColor);
+          orbitRingMat.color.copy(accentColor);
+          particleMat.color.copy(accentColor);
+
+          const cachedTex = loadedTextures.get(imageUrl);
+          if (cachedTex) {
+            photoMat.map = cachedTex;
+            photoMat.needsUpdate = true;
+          } else {
+            const cachedImg = imageCache.get(imageUrl);
+            if (cachedImg && cachedImg.complete && cachedImg.naturalWidth > 0) {
+              applyImageToHologram(imageUrl, cachedImg, anisotropy);
+            } else {
+              preloadImage(imageUrl)
+                .then((img) => applyImageToHologram(imageUrl, img, anisotropy))
+                .catch(() => {});
+            }
+          }
+
+          progress = active ? 0.25 : 0.05;
+          targetProgress = 1;
+          active = true;
+          rootGroup.visible = true;
+        }
+
+        function hide() {
+          targetProgress = 0;
+          active = false;
+        }
+
+        function update(delta, elapsed, camera) {
+          if (!rootGroup.visible && targetProgress === 0) return false;
+          const prev = progress;
+          progress = THREE.MathUtils.damp(progress, targetProgress, 7.5, delta);
+
+          if (targetProgress === 0 && progress < 0.015) {
+            progress = 0;
+            rootGroup.visible = false;
+            return false;
+          }
+
+          emitterGroup.position.copy(currentOrigin);
+          emitterRing.scale.setScalar(0.5 + progress * 0.5);
+          innerReticle.rotation.y = elapsed * 1.4;
+          emitterRing.rotation.y = -elapsed * 0.7;
+
+          beamMat.uniforms.uTime.value = elapsed;
+          beamMat.uniforms.uProgress.value = progress;
+          overlayMat.uniforms.uTime.value = elapsed;
+          overlayMat.uniforms.uProgress.value = progress;
+
+          const posAttr = particleGeo.getAttribute('position');
+          for (let i = 0; i < particleCount; i++) {
+            const phase = particleSeeds[i * 3];
+            const angle = particleSeeds[i * 3 + 1] + elapsed * 0.55;
+            const radial = particleSeeds[i * 3 + 2];
+            const t = (phase + elapsed * 0.36) % 1;
+            const y = t * beamHeight * progress;
+            const r = THREE.MathUtils.lerp(0.32, 1.05, t) * radial;
+            posAttr.setXYZ(i, Math.cos(angle) * r, y, Math.sin(angle) * r);
+          }
+          posAttr.needsUpdate = true;
+          particleMat.opacity = progress * 0.85;
+
+          const floatBob = Math.sin(elapsed * 2.1) * 0.055;
+          _targetPos.set(
+            currentOrigin.x * 0.72,
+            currentOrigin.y + 2.38 * progress + floatBob * progress,
+            currentOrigin.z * 0.75 + 0.15
+          );
+          displayGroup.position.copy(_targetPos);
+          displayGroup.scale.setScalar(0.25 + 0.75 * progress);
+
+          photoMat.opacity = Math.min(1, progress * 1.15);
+          backPlaneMat.opacity = 0.15 * progress;
+          orbitRingMat.opacity = 0.55 * progress;
+
+          _lookPos.set(camera.position.x * 0.45, displayGroup.position.y + 0.15, camera.position.z);
+          displayGroup.lookAt(_lookPos);
+
+          orbitRing1.rotation.z = elapsed * 0.65;
+          orbitRing2.rotation.z = -elapsed * 0.95;
+
+          return active || Math.abs(progress - prev) > 0.0005;
+        }
+
+        function dispose() {
+          loadedTextures.forEach((t) => t.dispose());
+          scene.remove(rootGroup);
+        }
+
+        return {
+          setTarget,
+          hide,
+          update,
+          isActive: () => active,
+          getInteractiveMesh: () => photoMesh,
+          dispose,
+        };
+      }
+
+      function detectSoftwareGl() {
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl2');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return false;
+        }
+      }
+
+      function mountBookScene(container, callbacks) {
+        const isSoftwareGl = detectSoftwareGl();
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
+
+        const _pointerNdc = new THREE.Vector2();
+        const _worldOrigin = new THREE.Vector3();
+        const _defaultCamPos = new THREE.Vector3(0, 5.1, 6.2);
+        const _defaultTarget = new THREE.Vector3(0, 0.45, 0.1);
+        const _readingCamPos = new THREE.Vector3(0, 4.35, 3.65);
+        const _readingTarget = new THREE.Vector3(0, 0.22, 0.15);
+        const _hologramCamPos = new THREE.Vector3(0, 4.4, 6.8);
+        const _hologramTargetLeft = new THREE.Vector3(-0.55, 1.15, 0.05);
+        const _hologramTargetRight = new THREE.Vector3(-0.15, 1.15, 0.05);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#08101c');
+        scene.fog = new THREE.FogExp2('#08101c', 0.036);
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
+        camera.position.copy(_defaultCamPos);
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: !isSoftwareGl,
+            powerPreference: 'high-performance',
+          });
+        } catch {
+          callbacks.onWebGLContextError('متصفحك الحالي لا يدعم WebGL لعرض الكتاب ثلاثي الأبعاد.');
+          return null;
+        }
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.shadowMap.enabled = !isSoftwareGl;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.domElement.style.display = 'block';
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        container.appendChild(renderer.domElement);
+
+        const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environment = envTex;
+        pmremGenerator.dispose();
+
+        scene.add(new THREE.HemisphereLight(0xbbe6ff, 0x1e1812, 0.72));
+
+        const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.1);
+        keyLight.position.set(4.8, 8.5, 5.2);
+        keyLight.castShadow = !isSoftwareGl;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 22;
+        keyLight.shadow.camera.left = -6;
+        keyLight.shadow.camera.right = 6;
+        keyLight.shadow.camera.top = 6;
+        keyLight.shadow.camera.bottom = -6;
+        keyLight.shadow.bias = -0.0005;
+        keyLight.shadow.normalBias = 0.02;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.95);
+        rimLight.position.set(-5.5, 4.5, -5.0);
+        scene.add(rimLight);
+
+        const hologramLight = new THREE.PointLight(0x22d3ee, 0, 7, 1.5);
+        hologramLight.position.set(-1.5, 1.8, 0.5);
+        scene.add(hologramLight);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.copy(_defaultTarget);
+        controls.enableDamping = !isSoftwareGl;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 3.8;
+        controls.maxDistance = 12.5;
+        controls.minPolarAngle = 0.22;
+        controls.maxPolarAngle = Math.PI / 2 - 0.14;
+        controls.enablePan = false;
+
+        const woodTex = createWoodDeskTexture(maxAnisotropy);
+        const deskMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(22, 0.4, 14),
+          new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72, metalness: 0.08 })
+        );
+        deskMesh.position.y = -0.2;
+        deskMesh.receiveShadow = true;
+        scene.add(deskMesh);
+
+        const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.88, roughness: 0.22 });
+        const deskTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(11.6, 0.02, 7.6),
+          new THREE.MeshStandardMaterial({ color: 0x16110d, roughness: 0.85, metalness: 0.05 })
+        );
+        deskTrim.position.set(0, 0.005, 0);
+        deskTrim.receiveShadow = true;
+        scene.add(deskTrim);
+
+        const compassGroup = new THREE.Group();
+        compassGroup.position.set(-4.35, 0.02, 1.45);
+        compassGroup.rotation.y = 0.32;
+        scene.add(compassGroup);
+
+        const compassBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.14, 36), brassMat);
+        compassBase.position.y = 0.07;
+        compassBase.castShadow = true;
+        compassBase.receiveShadow = true;
+        compassGroup.add(compassBase);
+
+        const compassDialTex = createCompassDialTexture(maxAnisotropy);
+        const compassDial = new THREE.Mesh(
+          new THREE.CircleGeometry(0.53, 36).rotateX(-Math.PI / 2),
+          new THREE.MeshStandardMaterial({ map: compassDialTex, roughness: 0.45, metalness: 0.1 })
+        );
+        compassDial.position.y = 0.145;
+        compassGroup.add(compassDial);
+
+        const compassBezel = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.045, 14, 36).rotateX(Math.PI / 2), brassMat);
+        compassBezel.position.y = 0.15;
+        compassBezel.castShadow = true;
+        compassGroup.add(compassBezel);
+
+        const compassGlass = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.53, 0.53, 0.02, 32),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xe0f2fe, transparent: true, opacity: isSoftwareGl ? 0.25 : 0.3,
+            roughness: 0.08, metalness: 0.05, clearcoat: 1.0,
+          })
+        );
+        compassGlass.position.y = 0.17;
+        compassGroup.add(compassGlass);
+
+        const compassRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.024, 10, 24), brassMat);
+        compassRing.position.set(0, 0.12, -0.72);
+        compassRing.rotation.x = Math.PI / 2;
+        compassGroup.add(compassRing);
+
+        const globeGroup = new THREE.Group();
+        globeGroup.position.set(4.35, 0.02, -1.05);
+        scene.add(globeGroup);
+
+        const lathePts = [
+          new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.55, 0.0), new THREE.Vector2(0.52, 0.08),
+          new THREE.Vector2(0.22, 0.14), new THREE.Vector2(0.14, 0.42), new THREE.Vector2(0.22, 0.46), new THREE.Vector2(0.0, 0.46),
+        ];
+        const globeStand = new THREE.Mesh(
+          new THREE.LatheGeometry(lathePts, 28),
+          new THREE.MeshStandardMaterial({ color: 0x3b2616, roughness: 0.52, metalness: 0.1 })
+        );
+        globeStand.castShadow = true;
+        globeStand.receiveShadow = true;
+        globeGroup.add(globeStand);
+
+        const globeMeridian = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.032, 12, 48, Math.PI * 1.15), brassMat);
+        globeMeridian.position.set(0, 1.38, 0);
+        globeMeridian.rotation.z = -Math.PI * 0.58;
+        globeMeridian.castShadow = true;
+        globeGroup.add(globeMeridian);
+
+        const globeTiltGroup = new THREE.Group();
+        globeTiltGroup.position.set(0, 1.38, 0);
+        globeTiltGroup.rotation.z = 0.41;
+        globeGroup.add(globeTiltGroup);
+
+        const globeTex = createGlobeTexture(maxAnisotropy);
+        const globeSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.80, 36, 24),
+          new THREE.MeshStandardMaterial({ map: globeTex, roughness: 0.48, metalness: 0.08 })
+        );
+        globeSphere.castShadow = true;
+        globeSphere.rotation.y = -Math.PI * 0.85;
+        globeTiltGroup.add(globeSphere);
+
+        globeTiltGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.88, 12), brassMat));
+
+        const bookGroup = new THREE.Group();
+        bookGroup.position.set(-1.55, 0.03, 0.1);
+        scene.add(bookGroup);
+
+        const pageW = 3.0, pageH = 4.0, coverW = 3.16, coverH = 4.2, coverThick = 0.07, halfStack = 0.14;
+        const leatherMat = new THREE.MeshStandardMaterial({ color: 0x0b223f, roughness: 0.55, metalness: 0.18 });
+        const paperEdgeMat = new THREE.MeshStandardMaterial({ color: 0xe6dcc5, roughness: 0.86, metalness: 0.02 });
+
+        const rightBoard = new THREE.Mesh(new THREE.BoxGeometry(coverW, coverThick, coverH), leatherMat);
+        rightBoard.position.set(coverW / 2 + 0.04, coverThick / 2, 0);
+        rightBoard.castShadow = true;
+        rightBoard.receiveShadow = true;
+        bookGroup.add(rightBoard);
+
+        const cornerGeo = new THREE.BoxGeometry(0.24, coverThick + 0.015, 0.24);
+        const rCorner1 = new THREE.Mesh(cornerGeo, brassMat);
+        rCorner1.position.set(coverW - 0.06, coverThick / 2, -coverH / 2 + 0.1);
+        const rCorner2 = new THREE.Mesh(cornerGeo, brassMat);
+        rCorner2.position.set(coverW - 0.06, coverThick / 2, coverH / 2 - 0.1);
+        bookGroup.add(rCorner1, rCorner2);
+
+        const rightStack = new THREE.Mesh(new THREE.BoxGeometry(pageW, halfStack, pageH), paperEdgeMat);
+        rightStack.position.set(pageW / 2 + 0.06, coverThick + halfStack / 2, 0);
+        rightStack.castShadow = true;
+        rightStack.receiveShadow = true;
+        bookGroup.add(rightStack);
+
+        const rightPageGeo = new THREE.PlaneGeometry(pageW, pageH);
+        rightPageGeo.rotateX(-Math.PI / 2);
+        const rightPageMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0.02 });
+        const rightPageMesh = new THREE.Mesh(rightPageGeo, rightPageMat);
+        rightPageMesh.position.set(pageW / 2 + 0.06, coverThick + halfStack + 0.004, 0);
+        rightPageMesh.receiveShadow = true;
+        bookGroup.add(rightPageMesh);
+
+        const spineMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.21, 0.21, coverH, 24, 1, false, 0, Math.PI),
+          leatherMat
+        );
+        spineMesh.rotation.x = Math.PI / 2;
+        spineMesh.rotation.z = Math.PI / 2;
+        spineMesh.position.set(0, coverThick + halfStack, 0);
+        spineMesh.castShadow = true;
+        bookGroup.add(spineMesh);
+
+        const coverPivot = new THREE.Group();
+        coverPivot.position.set(0, coverThick + halfStack, 0);
+        bookGroup.add(coverPivot);
+
+        const leftBoard = new THREE.Mesh(new THREE.BoxGeometry(coverW, coverThick, coverH), leatherMat);
+        leftBoard.position.set(-coverW / 2 - 0.04, -halfStack - coverThick / 2, 0);
+        leftBoard.castShadow = true;
+        leftBoard.receiveShadow = true;
+        coverPivot.add(leftBoard);
+
+        const coverArtEntry = createCoverTexture(maxAnisotropy);
+        const coverArtGeo = new THREE.PlaneGeometry(coverW - 0.04, coverH - 0.04);
+        coverArtGeo.rotateX(Math.PI / 2);
+        coverArtGeo.rotateY(Math.PI);
+        const coverArtMesh = new THREE.Mesh(
+          coverArtGeo,
+          new THREE.MeshStandardMaterial({ map: coverArtEntry.texture, roughness: 0.45, metalness: 0.16 })
+        );
+        coverArtMesh.position.set(-coverW / 2 - 0.04, -halfStack - coverThick - 0.003, 0);
+        coverPivot.add(coverArtMesh);
+
+        const leftStack = new THREE.Mesh(new THREE.BoxGeometry(pageW, halfStack, pageH), paperEdgeMat);
+        leftStack.position.set(-pageW / 2 - 0.06, -halfStack / 2, 0);
+        leftStack.castShadow = true;
+        leftStack.receiveShadow = true;
+        coverPivot.add(leftStack);
+
+        const leftPageGeo = new THREE.PlaneGeometry(pageW, pageH);
+        leftPageGeo.rotateX(-Math.PI / 2);
+        const leftPageMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.80, metalness: 0.02 });
+        const leftPageMesh = new THREE.Mesh(leftPageGeo, leftPageMat);
+        leftPageMesh.position.set(-pageW / 2 - 0.06, 0.004, 0);
+        leftPageMesh.receiveShadow = true;
+        coverPivot.add(leftPageMesh);
+
+        const hotspotHighlightGroup = new THREE.Group();
+        coverPivot.add(hotspotHighlightGroup);
+        const rightHotspotHighlightGroup = new THREE.Group();
+        bookGroup.add(rightHotspotHighlightGroup);
+        const hotspotPads = [];
+
+        const flipGeo = new THREE.PlaneGeometry(pageW, pageH, 24, 8);
+        flipGeo.translate(pageW / 2, 0, 0);
+        flipGeo.rotateX(-Math.PI / 2);
+        const flipBasePositions = new Float32Array(flipGeo.attributes.position.array);
+        const flipMesh = new THREE.Mesh(
+          flipGeo,
+          new THREE.MeshStandardMaterial({ color: 0xf6eedb, roughness: 0.82, metalness: 0.02, side: THREE.DoubleSide })
+        );
+        flipMesh.position.set(0.05, coverThick + halfStack + 0.015, 0);
+        flipMesh.visible = false;
+        flipMesh.castShadow = true;
+        bookGroup.add(flipMesh);
+
+        const ribbonMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.11, 0.012, 0.65),
+          new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.65, metalness: 0.05 })
+        );
+        ribbonMesh.position.set(0.0, coverThick + 0.02, coverH / 2 + 0.24);
+        ribbonMesh.rotation.x = 0.05;
+        ribbonMesh.castShadow = true;
+        bookGroup.add(ribbonMesh);
+
+        const hologram = createHologramController(scene, () => requestRender());
+
+        const rightTextures = new Map();
+        const leftTextures = new Map();
+
+        function ensureSpreadTextures(spread) {
+          if (spread.id === 0) return;
+          if (!rightTextures.has(spread.id)) {
+            rightTextures.set(spread.id, createRightPageTexture(spread, maxAnisotropy));
+          }
+          if (!leftTextures.has(spread.id)) {
+            leftTextures.set(spread.id, createLeftPageTexture(spread, maxAnisotropy));
+          }
+        }
+
+        function refreshCanvasesForUrl(url) {
+          BOOK_SPREADS.forEach((spread) => {
+            const leftEntry = leftTextures.get(spread.id);
+            if (leftEntry && spread.hotspots.some((h) => h.pageSide === 'left' && h.imageUrl === url)) {
+              drawLeftPageCanvas(leftEntry.canvas, spread);
+              leftEntry.texture.needsUpdate = true;
+              requestRender();
+            }
+            const rightEntry = rightTextures.get(spread.id);
+            if (rightEntry && spread.hotspots.some((h) => h.pageSide === 'right' && h.imageUrl === url)) {
+              drawRightPageCanvas(rightEntry.canvas, spread);
+              rightEntry.texture.needsUpdate = true;
+              requestRender();
+            }
+          });
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            drawCoverCanvas(coverArtEntry.canvas);
+            coverArtEntry.texture.needsUpdate = true;
+            BOOK_SPREADS.forEach((spread) => {
+              if (spread.id === 0) return;
+              const le = leftTextures.get(spread.id);
+              if (le) { drawLeftPageCanvas(le.canvas, spread); le.texture.needsUpdate = true; }
+              const re = rightTextures.get(spread.id);
+              if (re) { drawRightPageCanvas(re.canvas, spread); re.texture.needsUpdate = true; }
+            });
+            requestRender();
+          });
+        }
+
+        const uniqueUrls = Array.from(new Set(BOOK_SPREADS.flatMap((s) => s.hotspots.map((h) => h.imageUrl))));
+        (async () => {
+          const concurrency = 3;
+          let cursor = 0;
+          async function worker() {
+            while (cursor < uniqueUrls.length) {
+              const url = uniqueUrls[cursor++];
+              try {
+                await preloadImage(url);
+                refreshCanvasesForUrl(url);
+              } catch {
+                // Retry happens inside preloadImage
+              }
+              await new Promise((r) => setTimeout(r, 90));
+            }
+          }
+          await Promise.all(Array.from({ length: concurrency }, worker));
+        })();
+
+        let currentSpreadIdx = 0;
+        let coverClosedProgress = 1;
+        let targetCoverClosed = 1;
+        let flipActive = false;
+        let flipProgress = 0;
+        let flipDirection = 1;
+        let activeHotspotId = null;
+        let hoveredHotspotId = null;
+        let cameraTransitionActive = false;
+        const desiredCamPos = _defaultCamPos.clone();
+        const desiredTarget = _defaultTarget.clone();
+
+        function rebuildHotspotPads(spread) {
+          [hotspotHighlightGroup, rightHotspotHighlightGroup].forEach((grp) => {
+            while (grp.children.length > 0) {
+              const child = grp.children[0];
+              grp.remove(child);
+              child.geometry.dispose();
+              child.material.dispose();
+            }
+          });
+          hotspotPads.length = 0;
+          if (spread.id === 0) return;
+
+          spread.hotspots.forEach((hotspot) => {
+            const isRight = hotspot.pageSide === 'right';
+            const padW = hotspot.rect.w * pageW + 0.05;
+            const padH = hotspot.rect.h * pageH + 0.12;
+            const uCenter = hotspot.rect.x + hotspot.rect.w / 2;
+            const vCenter = 1 - (hotspot.rect.y + hotspot.rect.h / 2);
+            const localX = (isRight ? pageW / 2 + 0.06 : -pageW / 2 - 0.06) + (uCenter - 0.5) * pageW;
+            const localZ = (0.5 - vCenter) * pageH;
+            const localY = isRight ? coverThick + halfStack + 0.01 : 0.01;
+
+            const borderGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(padW, 0.008, padH));
+            const padMat = new THREE.MeshBasicMaterial({
+              color: new THREE.Color(hotspot.accentHex), transparent: true, opacity: 0.45,
+            });
+            const padMesh = new THREE.Mesh(
+              new THREE.PlaneGeometry(padW, padH).rotateX(-Math.PI / 2),
+              new THREE.MeshBasicMaterial({
+                color: new THREE.Color(hotspot.accentHex), transparent: true, opacity: 0.08, depthWrite: false,
+              })
+            );
+            padMesh.position.set(localX, localY, localZ);
+            padMesh.add(new THREE.LineSegments(borderGeo, padMat));
+            (isRight ? rightHotspotHighlightGroup : hotspotHighlightGroup).add(padMesh);
+            hotspotPads.push({ mesh: padMesh, mat: padMat, hotspot });
+          });
+        }
+
+        function applySpreadTextures(idx) {
+          const spread = BOOK_SPREADS[idx];
+          if (!spread || spread.id === 0) return;
+          ensureSpreadTextures(spread);
+          rightPageMat.map = rightTextures.get(spread.id)?.texture || null;
+          rightPageMat.needsUpdate = true;
+          leftPageMat.map = leftTextures.get(spread.id)?.texture || null;
+          leftPageMat.needsUpdate = true;
+          rebuildHotspotPads(spread);
+        }
+
+        function computeHotspotWorldCenter(hotspot, out) {
+          const isRight = hotspot.pageSide === 'right';
+          const uCenter = hotspot.rect.x + hotspot.rect.w / 2;
+          const vCenter = 1 - (hotspot.rect.y + hotspot.rect.h / 2);
+          const localX = (isRight ? pageW / 2 + 0.06 : -pageW / 2 - 0.06) + (uCenter - 0.5) * pageW;
+          const localZ = (0.5 - vCenter) * pageH;
+          const localY = isRight ? coverThick + halfStack + 0.015 : 0.015;
+          out.set(localX, localY, localZ);
+          const parent = isRight ? rightPageMesh.parent : leftPageMesh.parent;
+          parent?.localToWorld(out);
+          return out;
+        }
+
+        function triggerHotspot(hotspot) {
+          if (currentSpreadIdx === 0) return;
+          activeHotspotId = hotspot.id;
+          computeHotspotWorldCenter(hotspot, _worldOrigin);
+          hologram.setTarget(_worldOrigin, hotspot.imageUrl, hotspot.accentHex, maxAnisotropy);
+          hologramLight.color.set(hotspot.accentHex);
+          hologramLight.position.set(_worldOrigin.x, _worldOrigin.y + 1.8, _worldOrigin.z + 0.3);
+          soundFX.playHologramActivate();
+          callbacks.onHotspotSelect(hotspot);
+          desiredCamPos.copy(_hologramCamPos);
+          desiredTarget.copy(hotspot.pageSide === 'right' ? _hologramTargetRight : _hologramTargetLeft);
+          cameraTransitionActive = true;
+          requestRender();
+        }
+
+        function clearHologram() {
+          if (!hologram.isActive() && !activeHotspotId) return;
+          activeHotspotId = null;
+          hologram.hide();
+          soundFX.playHologramClose();
+          callbacks.onHotspotSelect(null);
+          desiredCamPos.copy(_defaultCamPos);
+          desiredTarget.copy(_defaultTarget);
+          cameraTransitionActive = true;
+          requestRender();
+        }
+
+        function goToSpread(index) {
+          const clamped = Math.max(0, Math.min(BOOK_SPREADS.length - 1, index));
+          if (clamped === currentSpreadIdx) return;
+          const prevIdx = currentSpreadIdx;
+          currentSpreadIdx = clamped;
+          clearHologram();
+
+          if (clamped === 0) {
+            targetCoverClosed = 1;
+            soundFX.playPageTurn();
+          } else {
+            targetCoverClosed = 0;
+            applySpreadTextures(clamped);
+            if (prevIdx > 0) {
+              flipDirection = clamped > prevIdx ? 1 : -1;
+              flipProgress = 0;
+              flipActive = true;
+              flipMesh.visible = true;
+            }
+            soundFX.playPageTurn();
+          }
+          callbacks.onSpreadChange(clamped);
+          requestRender();
+        }
+
+        function activateHotspotById(hotspotId) {
+          const spread = BOOK_SPREADS[currentSpreadIdx];
+          if (!spread) return;
+          const found = spread.hotspots.find((h) => h.id === hotspotId);
+          if (found) {
+            if (activeHotspotId === found.id) clearHologram();
+            else triggerHotspot(found);
+          }
+        }
+
+        function getActiveHologramTarget() {
+          if (!activeHotspotId) return _defaultTarget;
+          const spread = BOOK_SPREADS[currentSpreadIdx];
+          const spot = spread?.hotspots.find((h) => h.id === activeHotspotId);
+          return spot?.pageSide === 'right' ? _hologramTargetRight : _hologramTargetLeft;
+        }
+
+        function resetCamera() {
+          desiredCamPos.copy(activeHotspotId ? _hologramCamPos : _defaultCamPos);
+          desiredTarget.copy(getActiveHologramTarget());
+          cameraTransitionActive = true;
+          requestRender();
+        }
+
+        function setReadingZoom(reading) {
+          if (reading) {
+            desiredCamPos.copy(_readingCamPos);
+            desiredTarget.copy(_readingTarget);
+          } else {
+            desiredCamPos.copy(activeHotspotId ? _hologramCamPos : _defaultCamPos);
+            desiredTarget.copy(getActiveHologramTarget());
+          }
+          cameraTransitionActive = true;
+          requestRender();
+        }
+
+        const raycaster = new THREE.Raycaster();
+        let pointerDownX = 0, pointerDownY = 0, lastHoverCheck = 0;
+
+        function updatePointerNdc(clientX, clientY) {
+          const rect = renderer.domElement.getBoundingClientRect();
+          _pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          _pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        }
+
+        renderer.domElement.addEventListener('pointerdown', (e) => {
+          pointerDownX = e.clientX;
+          pointerDownY = e.clientY;
+        });
+
+        renderer.domElement.addEventListener('pointerup', (e) => {
+          if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 10) return;
+          updatePointerNdc(e.clientX, e.clientY);
+          raycaster.setFromCamera(_pointerNdc, camera);
+
+          if (currentSpreadIdx === 0) {
+            const coverHits = raycaster.intersectObjects([coverArtMesh, leftBoard], false);
+            if (coverHits.length > 0) goToSpread(1);
+            return;
+          }
+
+          const pageHits = raycaster.intersectObjects([leftPageMesh, rightPageMesh], false);
+          if (pageHits.length > 0 && pageHits[0].uv) {
+            const side = pageHits[0].object === rightPageMesh ? 'right' : 'left';
+            const uv = pageHits[0].uv;
+            const canvasY = 1 - uv.y;
+            const spread = BOOK_SPREADS[currentSpreadIdx];
+            const hitHotspot = spread.hotspots.find(
+              (h) =>
+                h.pageSide === side &&
+                uv.x >= h.rect.x - 0.025 &&
+                uv.x <= h.rect.x + h.rect.w + 0.025 &&
+                canvasY >= h.rect.y - 0.025 &&
+                canvasY <= h.rect.y + h.rect.h + 0.085
+            );
+            if (hitHotspot) {
+              if (activeHotspotId === hitHotspot.id) clearHologram();
+              else triggerHotspot(hitHotspot);
+              return;
+            }
+          }
+
+          if (hologram.isActive()) {
+            const holoHit = raycaster.intersectObject(hologram.getInteractiveMesh(), false);
+            if (holoHit.length === 0 && pageHits.length === 0) clearHologram();
+          }
+        });
+
+        renderer.domElement.addEventListener('pointermove', (e) => {
+          const now = performance.now();
+          if (now - lastHoverCheck < 45) return;
+          lastHoverCheck = now;
+          updatePointerNdc(e.clientX, e.clientY);
+          raycaster.setFromCamera(_pointerNdc, camera);
+
+          if (currentSpreadIdx === 0) {
+            const coverHits = raycaster.intersectObjects([coverArtMesh, leftBoard], false);
+            renderer.domElement.style.cursor = coverHits.length > 0 ? 'pointer' : 'grab';
+            return;
+          }
+
+          const pageHits = raycaster.intersectObjects([leftPageMesh, rightPageMesh], false);
+          let foundHover = null;
+          if (pageHits.length > 0 && pageHits[0].uv) {
+            const side = pageHits[0].object === rightPageMesh ? 'right' : 'left';
+            const uv = pageHits[0].uv;
+            const canvasY = 1 - uv.y;
+            const spread = BOOK_SPREADS[currentSpreadIdx];
+            const hit = spread.hotspots.find(
+              (h) =>
+                h.pageSide === side &&
+                uv.x >= h.rect.x - 0.025 &&
+                uv.x <= h.rect.x + h.rect.w + 0.025 &&
+                canvasY >= h.rect.y - 0.025 &&
+                canvasY <= h.rect.y + h.rect.h + 0.085
+            );
+            if (hit) foundHover = hit.id;
+          }
+          if (foundHover !== hoveredHotspotId) {
+            hoveredHotspotId = foundHover;
+            renderer.domElement.style.cursor = foundHover ? 'pointer' : 'grab';
+            requestRender();
+          }
+        });
+
+        controls.addEventListener('start', () => { cameraTransitionActive = false; });
+        controls.addEventListener('change', () => { requestRender(); });
+
+        renderer.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          callbacks.onWebGLContextError('تم فقدان سياق الرسوميات ثلاثية الأبعاد.');
+        });
+
+        window.addEventListener('resize', () => {
+          const w = container.clientWidth || window.innerWidth;
+          const h = container.clientHeight || window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          requestRender();
+        });
+
+        const clock = new THREE.Clock();
+        let renderScheduled = false;
+
+        function stepScene(delta, elapsed) {
+          let needsMore = false;
+          const prevCover = coverClosedProgress;
+          coverClosedProgress = THREE.MathUtils.damp(coverClosedProgress, targetCoverClosed, 6.2, delta);
+          coverPivot.rotation.z = -Math.PI * coverClosedProgress;
+          bookGroup.position.x = THREE.MathUtils.lerp(0, -1.55, coverClosedProgress);
+          if (Math.abs(coverClosedProgress - prevCover) > 0.0008) needsMore = true;
+
+          if (flipActive) {
+            flipProgress += delta * 2.1;
+            if (flipProgress >= 1) {
+              flipActive = false;
+              flipMesh.visible = false;
+            } else {
+              needsMore = true;
+              const t = flipDirection > 0 ? flipProgress : 1 - flipProgress;
+              const angle = -Math.PI * t;
+              const posAttr = flipGeo.attributes.position;
+              for (let i = 0; i < posAttr.count; i++) {
+                const bx = flipBasePositions[i * 3];
+                const bz = flipBasePositions[i * 3 + 2];
+                const normX = bx / pageW;
+                const lift = Math.sin(normX * Math.PI) * Math.sin(t * Math.PI) * 0.55;
+                posAttr.setXYZ(i, bx * Math.cos(angle), Math.max(0, -bx * Math.sin(angle) + lift), bz);
+              }
+              posAttr.needsUpdate = true;
+              flipGeo.computeVertexNormals();
+            }
+          }
+
+          hotspotPads.forEach((pad) => {
+            const isHovered = pad.hotspot.id === hoveredHotspotId;
+            const isSelected = pad.hotspot.id === activeHotspotId;
+            pad.mat.opacity = isSelected ? 0.95 : isHovered ? 0.85 : 0.35;
+            pad.mesh.material.opacity = isSelected ? 0.22 : isHovered ? 0.16 : 0.06;
+          });
+
+          if (hologram.update(delta, elapsed, camera)) needsMore = true;
+          hologramLight.intensity = hologram.isActive() ? 2.4 + Math.sin(elapsed * 3) * 0.3 : 0;
+
+          if (cameraTransitionActive) {
+            camera.position.lerp(desiredCamPos, 1 - Math.exp(-5.5 * delta));
+            controls.target.lerp(desiredTarget, 1 - Math.exp(-5.5 * delta));
+            if (camera.position.distanceTo(desiredCamPos) < 0.02 && controls.target.distanceTo(desiredTarget) < 0.02) {
+              cameraTransitionActive = false;
+            } else {
+              needsMore = true;
+            }
+          }
+
+          globeSphere.rotation.y += delta * 0.08;
+          controls.update();
+          return needsMore;
+        }
+
+        function renderFrame() {
+          renderScheduled = false;
+          const delta = Math.min(clock.getDelta(), 0.08);
+          const elapsed = clock.getElapsedTime();
+          const busy = stepScene(delta, elapsed);
+          renderer.render(scene, camera);
+          if (busy || hologram.isActive()) requestRender();
+        }
+
+        function requestRender() {
+          if (renderScheduled) return;
+          renderScheduled = true;
+          requestAnimationFrame(renderFrame);
+        }
+
+        requestRender();
+
+        return { goToSpread, activateHotspotById, clearHologram, resetCamera, setReadingZoom };
+      }
+
+      const state = {
+        spreadIndex: 0,
+        activeHotspot: null,
+        dockCollapsed: false,
+        readingZoom: false,
+        muted: false,
+        quizFilter: 'all',
+        quizStarted: false,
+        quizIdx: 0,
+        quizSelected: null,
+        quizAnswers: [],
+        quizFinished: false,
+      };
+
+      const el = {
+        canvasMount: document.getElementById('canvas-mount'),
+        webglError: document.getElementById('webgl-error'),
+        webglErrorMsg: document.getElementById('webgl-error-msg'),
+        webglFallbackGrid: document.getElementById('webgl-fallback-grid'),
+        chapterLabel: document.getElementById('chapter-label'),
+        muteBtn: document.getElementById('mute-btn'),
+        muteIconOn: document.getElementById('mute-icon-on'),
+        muteIconOff: document.getElementById('mute-icon-off'),
+        openQuizBtn: document.getElementById('open-quiz-btn'),
+        hintBanner: document.getElementById('hint-banner'),
+        hintText: document.getElementById('hint-text'),
+        bottomDock: document.getElementById('bottom-dock'),
+        toggleDockBtn: document.getElementById('toggle-dock-btn'),
+        dockChevronDown: document.getElementById('dock-chevron-down'),
+        dockChevronUp: document.getElementById('dock-chevron-up'),
+        dockToggleLabel: document.getElementById('dock-toggle-label'),
+        prevBtn: document.getElementById('prev-btn'),
+        nextBtn: document.getElementById('next-btn'),
+        chapterTabs: document.getElementById('chapter-tabs'),
+        zoomBtn: document.getElementById('zoom-btn'),
+        zoomBtnLabel: document.getElementById('zoom-btn-label'),
+        openGuideBtn: document.getElementById('open-guide-btn'),
+        resetCamBtn: document.getElementById('reset-cam-btn'),
+        hotspotRow: document.getElementById('hotspot-row'),
+        holoPanel: document.getElementById('holo-panel'),
+        holoCategory: document.getElementById('holo-category'),
+        holoCloseBtn: document.getElementById('holo-close-btn'),
+        holoImg: document.getElementById('holo-img'),
+        holoCoords: document.getElementById('holo-coords'),
+        holoTitle: document.getElementById('holo-title'),
+        holoCaption: document.getElementById('holo-caption'),
+        holoFacts: document.getElementById('holo-facts'),
+        guideModal: document.getElementById('guide-modal'),
+        guideCloseBtn: document.getElementById('guide-close-btn'),
+        guideBody: document.getElementById('guide-body'),
+        quizModal: document.getElementById('quiz-modal'),
+        quizCloseBtn: document.getElementById('quiz-close-btn'),
+        quizSubtitle: document.getElementById('quiz-subtitle'),
+        quizBody: document.getElementById('quiz-body'),
+        quizFooter: document.getElementById('quiz-footer'),
+      };
+
+      const sceneApi = mountBookScene(el.canvasMount, {
+        onSpreadChange(idx) {
+          state.spreadIndex = idx;
+          renderHUD();
+        },
+        onHotspotSelect(spot) {
+          state.activeHotspot = spot;
+          renderHUD();
+          renderHoloPanel();
+        },
+        onWebGLContextError(msg) {
+          el.webglErrorMsg.textContent = msg;
+          el.webglFallbackGrid.innerHTML = BOOK_SPREADS[1].hotspots
+            .map((h) => `<img src="${h.imageUrl}" alt="${h.title}" crossorigin="anonymous" referrerpolicy="no-referrer" />`)
+            .join('');
+          el.webglError.classList.add('is-visible');
+        },
+      });
+
+      function renderHUD() {
+        const spread = BOOK_SPREADS[state.spreadIndex];
+        el.chapterLabel.textContent = `· ${spread.chapterLabel}`;
+        el.hintBanner.hidden = Boolean(state.activeHotspot);
+        el.hintText.textContent = state.spreadIndex === 0
+          ? 'المس غلاف الكتاب لفتحه · اسحب للتدوير'
+          : 'المس أي صورة على صفحتي الكتاب لإطلاق الهولوغرام · استعمل «قراءة مقربة» لقراءة الخرائط بوضوح';
+
+        el.prevBtn.disabled = state.spreadIndex <= 0;
+        el.nextBtn.disabled = state.spreadIndex >= BOOK_SPREADS.length - 1;
+
+        el.chapterTabs.innerHTML = '';
+        BOOK_SPREADS.forEach((sp) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `dock-btn ${sp.id === state.spreadIndex ? 'is-active' : ''}`;
+          btn.textContent = sp.shortTitle;
+          btn.onclick = () => sceneApi?.goToSpread(sp.id);
+          el.chapterTabs.appendChild(btn);
+        });
+
+        if (spread.hotspots.length > 0) {
+          el.hotspotRow.hidden = false;
+          el.hotspotRow.innerHTML = `
+            <span class="hotspot-row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /></svg>
+              صور الهولوغرام في هذه الصفحة:
+            </span>
+          `;
+          const isCompact = spread.hotspots.length > 3;
+          spread.hotspots.forEach((spot) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `hotspot-chip ${isCompact ? 'is-compact' : ''} ${state.activeHotspot?.id === spot.id ? 'is-active' : ''}`;
+            chip.textContent = spot.title;
+            chip.onclick = () => sceneApi?.activateHotspotById(spot.id);
+            el.hotspotRow.appendChild(chip);
+          });
+        } else {
+          el.hotspotRow.hidden = true;
+          el.hotspotRow.innerHTML = '';
+        }
+      }
+
+      function renderHoloPanel() {
+        const spot = state.activeHotspot;
+        if (!spot) {
+          el.holoPanel.hidden = true;
+          return;
+        }
+        el.holoPanel.hidden = false;
+        el.holoCategory.textContent = spot.category;
+        el.holoImg.src = spot.imageUrl;
+        el.holoImg.alt = spot.title;
+        el.holoCoords.textContent = spot.coordinates;
+        el.holoTitle.textContent = spot.title;
+        el.holoCaption.textContent = spot.caption;
+        el.holoFacts.innerHTML = spot.facts
+          .map((f) => `<li><span class="dot">•</span><span>${f}</span></li>`)
+          .join('');
+      }
+
+      function renderLessonGuide() {
+        el.guideBody.innerHTML = '';
+        QUIZ_TOPICS.forEach((topic, idx) => {
+          const sec = document.createElement('section');
+          sec.className = 'guide-card';
+          sec.innerHTML = `
+            <div class="guide-card-head">
+              <h3>${idx + 1}. ${topic.title}</h3>
+              <button type="button" class="jump-btn" data-spread="${topic.spreadIndex}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+                <span>عرض في الكتاب 3D</span>
+              </button>
+            </div>
+            <ul class="bullet-list">
+              ${topic.reviewPoints.map((pt) => `<li><span style="color:#22d3ee;font-weight:700">•</span><span>${pt}</span></li>`).join('')}
+            </ul>
+          `;
+          sec.querySelector('.jump-btn').onclick = () => {
+            sceneApi?.goToSpread(topic.spreadIndex);
+            el.guideModal.hidden = true;
+          };
+          el.guideBody.appendChild(sec);
+        });
+      }
+
+      function getActiveQuestions() {
+        return state.quizFilter === 'all'
+          ? QUIZ_QUESTIONS
+          : QUIZ_QUESTIONS.filter((q) => q.topicId === state.quizFilter);
+      }
+
+      function startQuiz(filter) {
+        state.quizFilter = filter;
+        state.quizStarted = true;
+        state.quizIdx = 0;
+        state.quizSelected = null;
+        state.quizAnswers = [];
+        state.quizFinished = false;
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const activeQs = getActiveQuestions();
+        const currentQ = activeQs[state.quizIdx];
+        const hasAnswered = state.quizSelected !== null;
+        const totalCorrect = state.quizAnswers.filter((a) => a.correct).length;
+
+        if (!state.quizStarted) {
+          el.quizSubtitle.textContent = 'اختر اختباراً شاملاً (20 سؤالاً) أو ركّز على عنوان محدد';
+          el.quizBody.innerHTML = `
+            <div class="stack-md">
+              <div class="quiz-hero">
+                <div style="flex:1;min-width:220px">
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>
+                    <span>الاختبار الشامل لجميع عناوين الدرس</span>
+                  </h3>
+                  <p>20 سؤالاً (4 أسئلة لكل عنوان) مع حساب نسبة الإجابة وتحديد النقاط التي يجب عليك مراجعتها في النهاية.</p>
+                </div>
+                <button id="start-all-quiz" type="button" class="btn-primary">ابدأ الاختبار الشامل (20)</button>
+              </div>
+              <div class="stack-sm">
+                <div style="font-size:0.75rem;font-weight:700;color:#94a3b8">أو تدرّب على عنوان محدد (4 أسئلة لكل عنوان):</div>
+                <div id="quiz-topic-grid" class="topic-grid"></div>
+              </div>
+            </div>
+          `;
+          document.getElementById('start-all-quiz').onclick = () => startQuiz('all');
+          const grid = document.getElementById('quiz-topic-grid');
+          QUIZ_TOPICS.forEach((topic, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'topic-card';
+            btn.innerHTML = `
+              <div>
+                <p class="kicker">العنوان ${idx + 1} · 4 أسئلة</p>
+                <p class="name">${topic.title}</p>
+              </div>
+              <svg style="width:1rem;height:1rem;color:#94a3b8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+            `;
+            btn.onclick = () => startQuiz(topic.id);
+            grid.appendChild(btn);
+          });
+
+          el.quizFooter.innerHTML = `
+            <span style="font-size:0.75rem;color:#94a3b8">5 عناوين رئيسية · 20 سؤالاً تفاعلياً</span>
+            <button id="quiz-footer-close" type="button" class="btn-secondary">إغلاق</button>
+          `;
+          document.getElementById('quiz-footer-close').onclick = () => { el.quizModal.hidden = true; };
+          return;
+        }
+
+        if (!state.quizFinished && currentQ) {
+          el.quizSubtitle.textContent = `السؤال ${state.quizIdx + 1} من ${activeQs.length} · ${currentQ.topic}`;
+          const pct = ((state.quizIdx + (hasAnswered ? 1 : 0)) / activeQs.length) * 100;
+          const isCorrect = state.quizSelected === currentQ.correctIndex;
+
+          el.quizBody.innerHTML = `
+            <div class="stack-md">
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <h3 class="question-text">${currentQ.question}</h3>
+              <div id="quiz-options" class="stack-sm"></div>
+              ${
+                hasAnswered
+                  ? `<div class="explain-box ${isCorrect ? 'is-correct' : ''}">
+                      <p style="font-size:0.75rem;font-weight:700;color:#fff;margin-bottom:0.25rem">${isCorrect ? 'إجابة صحيحة — أحسنت!' : 'توضيح من الدرس:'}</p>
+                      <p style="font-size:0.86rem;color:#e2e8f0;line-height:1.6">${currentQ.explanation}</p>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+
+          const optBox = document.getElementById('quiz-options');
+          currentQ.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = hasAnswered;
+            let cls = 'option-btn';
+            let badge = '';
+            if (hasAnswered) {
+              if (idx === currentQ.correctIndex) {
+                cls += ' is-correct';
+                badge = '<span style="font-size:0.75rem;font-weight:700;color:#6ee7b7;flex-shrink:0">✓ صحيح</span>';
+              } else if (idx === state.quizSelected) {
+                cls += ' is-wrong';
+                badge = '<span style="font-size:0.75rem;font-weight:700;color:#fda4af;flex-shrink:0">✕ خطأ</span>';
+              } else {
+                cls += ' is-muted';
+              }
+            }
+            btn.className = cls;
+            btn.innerHTML = `<span>${opt}</span>${badge}`;
+            btn.onclick = () => {
+              if (hasAnswered) return;
+              state.quizSelected = idx;
+              state.quizAnswers.push({
+                questionId: currentQ.id,
+                topicId: currentQ.topicId,
+                correct: idx === currentQ.correctIndex,
+              });
+              renderQuiz();
+            };
+            optBox.appendChild(btn);
+          });
+
+          el.quizFooter.innerHTML = `
+            <button id="quiz-menu-btn" type="button" class="btn-secondary">تغيير العنوان</button>
+            <span class="tabular-nums" style="font-size:0.75rem;color:#94a3b8">الإجابات الصحيحة: ${totalCorrect}</span>
+            <button id="quiz-next-btn" type="button" class="btn-primary" ${!hasAnswered ? 'disabled' : ''}>
+              <span>${state.quizIdx + 1 < activeQs.length ? 'السؤال التالي' : 'عرض النسبة وخطة المراجعة'}</span>
+              <svg style="width:1rem;height:1rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+            </button>
+          `;
+          document.getElementById('quiz-menu-btn').onclick = () => { state.quizStarted = false; renderQuiz(); };
+          document.getElementById('quiz-next-btn').onclick = () => {
+            if (state.quizIdx + 1 < activeQs.length) {
+              state.quizIdx++;
+              state.quizSelected = null;
+            } else {
+              state.quizFinished = true;
+            }
+            renderQuiz();
+          };
+          return;
+        }
+
+        el.quizSubtitle.textContent = 'نسبة الإجابة وخطة المراجعة الشخصية';
+        const totalCount = activeQs.length;
+        const overallPercent = totalCount > 0 ? Math.round((totalCorrect / totalCount) * 100) : 0;
+        const evaluatedTopics = (state.quizFilter === 'all' ? QUIZ_TOPICS : QUIZ_TOPICS.filter((t) => t.id === state.quizFilter)).map((topic) => {
+          const topicQs = activeQs.filter((q) => q.topicId === topic.id);
+          const topicAns = state.quizAnswers.filter((a) => a.topicId === topic.id);
+          const correctCount = topicAns.filter((a) => a.correct).length;
+          const percent = topicQs.length > 0 ? Math.round((correctCount / topicQs.length) * 100) : 0;
+          return { ...topic, total: topicQs.length, correctCount, percent };
+        });
+        const topicsToReview = evaluatedTopics.filter((t) => t.percent < 100).sort((a, b) => a.percent - b.percent);
+
+        const summaryMsg = overallPercent >= 85
+          ? 'مستوى ممتاز! أنت متمكن من تضاريس ومناخات وإحداثيات أوقيانوسيا.'
+          : overallPercent >= 60
+            ? 'أداء جيد جداً، راجع العناوين ذات النسبة الأقل بالأسفل لبلوغ العلامة الكاملة.'
+            : 'يُنصح بمراجعة العناوين المحددة أدناه داخل الكتاب ثلاثي الأبعاد ثم إعادة المحاولة.';
+
+        el.quizBody.innerHTML = `
+          <div class="stack-md">
+            <div class="score-banner">
+              <div style="display:flex;align-items:center;gap:0.9rem">
+                <div class="award-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+                </div>
+                <div>
+                  <p style="margin:0;font-size:0.75rem;color:#94a3b8">نسبة الإجابة الإجمالية</p>
+                  <p class="tabular-nums" style="margin:0.15rem 0 0;font-size:1.7rem;font-weight:700;color:#fff">
+                    ${overallPercent}% <span style="font-size:0.85rem;color:#67e8f9">(${totalCorrect} من ${totalCount})</span>
+                  </p>
+                </div>
+              </div>
+              <p style="margin:0;font-size:0.76rem;color:#cbd5e1;max-width:19rem;line-height:1.55">${summaryMsg}</p>
+            </div>
+
+            <div class="stack-sm">
+              <h3 style="margin:0;font-size:0.88rem;color:#fff">نسبة الإجابة حسب كل عنوان:</h3>
+              ${evaluatedTopics.map((t) => {
+                const statusLabel = t.percent === 100 ? 'متقن' : t.percent >= 50 ? 'يحتاج تثبيتاً' : 'أولوية المراجعة';
+                const barColor = t.percent === 100 ? '#34d399' : t.percent >= 50 ? '#fbbf24' : '#fb7185';
+                return `
+                  <div class="guide-card" style="padding:0.8rem">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.76rem">
+                      <span style="font-weight:700;color:#f1f5f9">${t.title}</span>
+                      <span class="tabular-nums" style="color:#94a3b8">${statusLabel} · <strong style="color:#67e8f9">${t.percent}% (${t.correctCount}/${t.total})</strong></span>
+                    </div>
+                    <div class="progress-track" style="height:0.35rem"><div style="height:100%;width:${t.percent}%;background:${barColor}"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="stack-sm">
+              <h3 style="margin:0;font-size:0.88rem;color:#fff">ماذا يجب على التلميذ مراجعته؟</h3>
+              <div id="review-plan-container" class="stack-sm"></div>
+            </div>
+          </div>
+        `;
+
+        const reviewBox = document.getElementById('review-plan-container');
+        if (topicsToReview.length === 0) {
+          reviewBox.innerHTML = `
+            <div style="padding:1rem;border-radius:0.75rem;background:rgba(6,78,59,0.35);border:1px solid rgba(16,185,129,0.38);font-size:0.85rem;color:#d1fae5">
+              أحسنت! أجبت بنسبة 100% على جميع العناوين المختبرة ولا توجد نقاط ضعف تحتاج للمراجعة.
+            </div>
+          `;
+        } else {
+          topicsToReview.forEach((t) => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+              <div class="guide-card-head">
+                <h4 style="margin:0;font-size:0.86rem;color:#fde68a">راجع عنوان: ${t.title} (${t.percent}%)</h4>
+                <button type="button" class="jump-btn" style="background:rgba(6,182,212,0.16);border-color:rgba(34,211,238,0.45);color:#a5f3fc">
+                  <span>افتح الفصل في الكتاب 3D</span>
+                </button>
+              </div>
+              <ul class="bullet-list">
+                ${t.reviewPoints.map((pt) => `<li><span style="color:#fbbf24;font-weight:700">•</span><span>${pt}</span></li>`).join('')}
+              </ul>
+            `;
+            card.querySelector('.jump-btn').onclick = () => {
+              sceneApi?.goToSpread(t.spreadIndex);
+              el.quizModal.hidden = true;
+            };
+            reviewBox.appendChild(card);
+          });
+        }
+
+        el.quizFooter.innerHTML = `
+          <button id="quiz-back-list" type="button" class="btn-secondary">قائمة العناوين</button>
+          <button id="quiz-retry-btn" type="button" class="btn-primary">إعادة الاختبار</button>
+        `;
+        document.getElementById('quiz-back-list').onclick = () => { state.quizStarted = false; renderQuiz(); };
+        document.getElementById('quiz-retry-btn').onclick = () => startQuiz(state.quizFilter);
+      }
+
+      el.muteBtn.onclick = () => {
+        state.muted = !state.muted;
+        soundFX.muted = state.muted;
+        el.muteIconOn.hidden = state.muted;
+        el.muteIconOff.hidden = !state.muted;
+      };
+      el.toggleDockBtn.onclick = () => {
+        state.dockCollapsed = !state.dockCollapsed;
+        el.bottomDock.classList.toggle('is-collapsed', state.dockCollapsed);
+        el.dockChevronDown.hidden = state.dockCollapsed;
+        el.dockChevronUp.hidden = !state.dockCollapsed;
+        el.dockToggleLabel.textContent = state.dockCollapsed ? 'إظهار أدوات التحكم' : 'إخفاء الشريط';
+      };
+      el.prevBtn.onclick = () => sceneApi?.goToSpread(state.spreadIndex - 1);
+      el.nextBtn.onclick = () => sceneApi?.goToSpread(state.spreadIndex + 1);
+      el.zoomBtn.onclick = () => {
+        state.readingZoom = !state.readingZoom;
+        sceneApi?.setReadingZoom(state.readingZoom);
+        el.zoomBtn.classList.toggle('is-zoom-active', state.readingZoom);
+        el.zoomBtnLabel.textContent = state.readingZoom ? 'عرض الأطلس' : 'قراءة مقربة';
+      };
+      el.resetCamBtn.onclick = () => {
+        state.readingZoom = false;
+        el.zoomBtn.classList.remove('is-zoom-active');
+        el.zoomBtnLabel.textContent = 'قراءة مقربة';
+        sceneApi?.resetCamera();
+      };
+      el.holoCloseBtn.onclick = () => sceneApi?.clearHologram();
+      el.openGuideBtn.onclick = () => {
+        renderLessonGuide();
+        el.guideModal.hidden = false;
+      };
+      el.guideCloseBtn.onclick = () => { el.guideModal.hidden = true; };
+      el.openQuizBtn.onclick = () => {
+        renderQuiz();
+        el.quizModal.hidden = false;
+      };
+      el.quizCloseBtn.onclick = () => { el.quizModal.hidden = true; };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'h' || e.key === 'H') {
+          el.toggleDockBtn.click();
+        } else if (e.key === 'Escape') {
+          el.guideModal.hidden = true;
+          el.quizModal.hidden = true;
+          sceneApi?.clearHologram();
+        }
+      });
+
+      renderHUD();
+    </script>
+  </body>
+</html>
