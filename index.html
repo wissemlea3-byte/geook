@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أطلس أوقيانوسيا الثلاثي الأبعاد | كتاب الهولوغرام التفاعلي</title>
+    <meta
+      name="description"
+      content="كتاب جغرافي ثلاثي الأبعاد تفاعلي عن الخصائص الطبيعية لقارة أوقيانوسيا مع صور واقعية بتقنية الهولوغرام واختبار معرفي."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-root">
+      <!-- منصة WebGL ثلاثية الأبعاد -->
+      <div
+        id="canvas-mount"
+        class="canvas-mount"
+        aria-label="منصة العرض ثلاثية الأبعاد لكتاب قارة أوقيانوسيا"
+      ></div>
+
+      <!-- شاشة بديلة في حال تعذر تشغيل WebGL -->
+      <div id="webgl-error" class="webgl-error hidden">
+        <div class="webgl-error-card">
+          <h2>تعذر تشغيل العرض ثلاثي الأبعاد</h2>
+          <p id="webgl-error-msg"></p>
+          <div id="webgl-fallback-imgs" class="webgl-fallback-grid"></div>
+        </div>
+      </div>
+
+      <!-- الشريط العلوي -->
+      <header class="top-header">
+        <div class="brand">
+          <svg class="icon-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <h1>أطلس أوقيانوسيا الثلاثي الأبعاد</h1>
+          <span id="chapter-label" class="chapter-label">· الكتاب المغلق</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-mute" type="button" class="btn-icon" aria-label="كتم الصوت">
+            <svg id="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-vol-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button id="btn-open-quiz" type="button" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="8" y="2" width="8" height="4" rx="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+            <span>الاختبار المعرفي (20)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- تلميح الاستخدام -->
+      <div id="hint-banner" class="hint-banner">
+        <p id="hint-text">المس غلاف الكتاب لفتحه · اسحب للتدوير</p>
+      </div>
+
+      <!-- لوحة معلومات الهولوغرام -->
+      <aside id="holo-panel" class="holo-panel hidden" aria-label="تفاصيل الهولوغرام الجغرافي">
+        <div class="holo-panel-head">
+          <div class="holo-cat-wrap">
+            <svg class="icon-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span id="holo-category"></span>
+          </div>
+          <button id="btn-close-holo" type="button" class="btn-close-sm" aria-label="إغلاق الهولوغرام">✕</button>
+        </div>
+
+        <div class="holo-panel-body">
+          <div class="holo-img-box">
+            <img id="holo-img" src="" alt="" />
+            <div class="holo-coords-bar">
+              <p id="holo-coords" dir="ltr"></p>
+            </div>
+          </div>
+          <div>
+            <h2 id="holo-title"></h2>
+            <p id="holo-caption" class="holo-caption"></p>
+          </div>
+          <ul id="holo-facts" class="holo-facts"></ul>
+        </div>
+      </aside>
+
+      <!-- شريط التحكم السفلي القابل للطي -->
+      <div id="bottom-dock" class="bottom-dock">
+        <div class="dock-toggle-row">
+          <button id="btn-toggle-dock" type="button" class="dock-toggle-btn">
+            <span id="dock-chevron">⌄</span>
+            <span id="dock-toggle-label">إخفاء الشريط</span>
+          </button>
+        </div>
+
+        <div class="dock-card">
+          <div class="dock-row-main">
+            <div class="nav-group">
+              <button id="btn-prev" type="button" class="btn-dark" disabled>‹ السابق</button>
+              <button id="btn-next" type="button" class="btn-dark">التالي ›</button>
+            </div>
+
+            <nav id="spread-tabs" class="spread-tabs" aria-label="فصول الكتاب"></nav>
+
+            <div class="tools-group">
+              <button id="btn-zoom" type="button" class="btn-dark">
+                <span id="zoom-label">قراءة مقربة</span>
+              </button>
+              <button id="btn-open-guide" type="button" class="btn-dark">ملخص الدرس</button>
+              <button id="btn-reset-cam" type="button" class="btn-dark" title="إعادة ضبط الكاميرا">↺</button>
+            </div>
+          </div>
+
+          <div id="hotspots-row" class="hotspots-row hidden">
+            <span class="hotspots-label">✦ صور الهولوغرام في هذه الصفحة:</span>
+            <div id="hotspot-buttons" class="hotspot-buttons"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نافذة ملخص الدرس -->
+      <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div>
+              <h2>ملخص الدرس الشامل للمراجعة السريعة</h2>
+              <p>جميع خطوط الطول والعرض، التضاريس، المناخات، والمصطلحات</p>
+            </div>
+            <button id="btn-close-guide" type="button" class="btn-close-sm" aria-label="إغلاق الملخص">✕</button>
+          </div>
+          <div id="guide-topics" class="modal-body custom-scroll"></div>
+        </div>
+      </div>
+
+      <!-- نافذة الاختبار المعرفي (20 سؤالاً) -->
+      <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div>
+              <h2>مركز التقييم والمراجعة · قارة أوقيانوسيا</h2>
+              <p id="quiz-subtitle">اختر اختباراً شاملاً (20 سؤالاً) أو ركّز على عنوان محدد</p>
+            </div>
+            <button id="btn-close-quiz" type="button" class="btn-close-sm" aria-label="إغلاق الاختبار">✕</button>
+          </div>
+          <div id="quiz-body" class="modal-body custom-scroll"></div>
+          <div id="quiz-footer" class="modal-foot"></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
